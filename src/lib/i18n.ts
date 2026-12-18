@@ -295,7 +295,7 @@ export const km: Translations = {
   privacyNote: 'ទិន្នន័យរក្សាទុកតែលើម៉ាស៊ីនអ្នកប៉ុណ្ណោះ',
 
   incomeTitle: 'ចំណូល',
-  topPrefix: 'ចំណោម',
+  topPrefix: 'លំដាប់',
   worldwide: 'ពិភពលោក',
   priceAdjusted: 'គិតតាមតម្លៃជីវភាព',
   nominal: 'គិតជាដុល្លារផ្ទាល់',
@@ -466,8 +466,8 @@ export const km: Translations = {
             ? 'អ្នកតាមខេត្ត'
             : 'មនុស្សពេញវ័យនៅកម្ពុជា';
       return exactSalary
-        ? `ចំណូល៖ ចំណោម ${topPct} នៃ${areaTxt} (${exactSalary})`
-        : `ចំណូល៖ ចំណោម ${topPct} នៃ${areaTxt}`;
+        ? `ចំណូល៖ លំដាប់ ${topPct} នៃ${areaTxt} (${exactSalary})`
+        : `ចំណូល៖ លំដាប់ ${topPct} នៃ${areaTxt}`;
     },
     cardHeightLine: (tallerPct, sex) =>
       `កម្ពស់៖ ខ្ពស់ជាង ${tallerPct}% នៃ${sex === 'male' ? 'បុរស' : 'ស្ត្រី'}កម្ពុជា`,
