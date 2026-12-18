@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   RotateCcw,
   Shuffle,
@@ -48,6 +48,108 @@ const ASSET_KEYS: AssetKey[] = [
   'car',
   'land',
 ];
+
+const KHMER_DIGITS = '០១២៣៤៥៦៧៨៩';
+
+function normalizeNumericInput(raw: string, allowDecimal: boolean): string {
+  // Convert Khmer numerals to ASCII and strip grouping commas/spaces
+  let out = raw.replace(/[០-៩]/g, (ch) => String(KHMER_DIGITS.indexOf(ch)));
+  out = out.replace(/[\s,]/g, '');
+  if (allowDecimal) {
+    // Allow digits and at most one decimal point
+    const cleaned = out.replace(/[^0-9.]/g, '');
+    const parts = cleaned.split('.');
+    return parts.length > 2 ? `${parts[0]}.${parts.slice(1).join('')}` : cleaned;
+  }
+  return out.replace(/[^0-9]/g, '');
+}
+
+interface NumericFieldProps {
+  id?: string;
+  ariaLabel?: string;
+  value: number;
+  min: number;
+  max: number;
+  allowDecimal?: boolean;
+  placeholder?: string;
+  className?: string;
+  onValueChange: (val: number) => void;
+}
+
+/**
+ * Controlled numeric input that never clamps or rewrites mid-keystroke.
+ * Updates live whenever the typed number is in-range, and clamps cleanly on blur/Enter.
+ */
+const NumericField: React.FC<NumericFieldProps> = ({
+  id,
+  ariaLabel,
+  value,
+  min,
+  max,
+  allowDecimal = false,
+  placeholder,
+  className = '',
+  onValueChange,
+}) => {
+  const [draft, setDraft] = useState<string>(String(value));
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!focused) {
+      setDraft(String(value));
+    }
+  }, [value, focused]);
+
+  const commit = (rawDraft: string) => {
+    const parsed = allowDecimal ? parseFloat(rawDraft) : parseInt(rawDraft, 10);
+    if (rawDraft.trim() === '' || Number.isNaN(parsed)) {
+      setDraft(String(value));
+      return;
+    }
+    const clamped = Math.min(max, Math.max(min, parsed));
+    const rounded = allowDecimal ? Math.round(clamped * 10) / 10 : Math.round(clamped);
+    onValueChange(rounded);
+    setDraft(String(rounded));
+  };
+
+  return (
+    <input
+      id={id}
+      aria-label={ariaLabel}
+      type="text"
+      inputMode={allowDecimal ? 'decimal' : 'numeric'}
+      value={draft}
+      placeholder={placeholder}
+      onFocus={(e) => {
+        setFocused(true);
+        e.currentTarget.select();
+      }}
+      onChange={(e) => {
+        const cleaned = normalizeNumericInput(e.target.value, allowDecimal);
+        setDraft(cleaned);
+        if (cleaned === '' || cleaned === '.') {
+          if (min === 0) onValueChange(0);
+          return;
+        }
+        const parsed = allowDecimal ? parseFloat(cleaned) : parseInt(cleaned, 10);
+        if (!Number.isNaN(parsed) && parsed >= min && parsed <= max) {
+          onValueChange(allowDecimal ? Math.round(parsed * 10) / 10 : parsed);
+        }
+      }}
+      onBlur={() => {
+        setFocused(false);
+        commit(draft);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          commit(draft);
+          e.currentTarget.blur();
+        }
+      }}
+      className={className}
+    />
+  );
+};
 
 export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
   profile,
@@ -187,16 +289,12 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             {t.age}
           </label>
           <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
-            <input
+            <NumericField
               id="age-input"
-              type="number"
-              min={18}
-              max={85}
-              value={profile.age || ''}
-              onChange={(e) => {
-                const v = parseInt(e.target.value, 10);
-                update('age', Number.isNaN(v) ? 18 : Math.min(90, Math.max(15, v)));
-              }}
+              value={profile.age}
+              min={15}
+              max={90}
+              onValueChange={(v) => update('age', v)}
               className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
             <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
@@ -258,17 +356,14 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
 
         {/* Income input + Currency dropdown */}
         <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] bg-white transition-colors overflow-hidden">
-          <input
+          <NumericField
             id="income-input"
-            type="number"
+            value={profile.incomeAmount}
             min={0}
-            step={profile.currency === 'KHR' ? 50000 : 25}
-            value={profile.incomeAmount === 0 ? '' : profile.incomeAmount}
-            onChange={(e) => {
-              const raw = parseFloat(e.target.value);
-              update('incomeAmount', Number.isNaN(raw) ? 0 : Math.max(0, raw));
-            }}
+            max={10000000000}
+            allowDecimal={profile.currency === 'USD'}
             placeholder="0"
+            onValueChange={(v) => update('incomeAmount', v)}
             className="w-full px-3.5 py-2.5 text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
           <div className="h-6 w-px bg-[#E5E5DF] shrink-0" />
@@ -356,16 +451,13 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
 
         {heightUnit === 'cm' ? (
           <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
-            <input
+            <NumericField
               id="height-input"
-              type="number"
-              min={120}
-              max={220}
-              value={profile.heightCm || ''}
-              onChange={(e) => {
-                const v = parseFloat(e.target.value);
-                update('heightCm', Number.isNaN(v) ? 165 : Math.min(230, Math.max(110, v)));
-              }}
+              value={profile.heightCm}
+              min={110}
+              max={230}
+              allowDecimal
+              onValueChange={(v) => update('heightCm', v)}
               className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
             <span className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0">
@@ -375,16 +467,12 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         ) : (
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
-              <input
-                aria-label={t.unitFt}
-                type="number"
-                min={4}
-                max={7}
+              <NumericField
+                ariaLabel={t.unitFt}
                 value={feet}
-                onChange={(e) => {
-                  const f = parseInt(e.target.value, 10) || 5;
-                  update('heightCm', feetInchesToCm(f, inches));
-                }}
+                min={3}
+                max={7}
+                onValueChange={(f) => update('heightCm', feetInchesToCm(f, inches))}
                 className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
               />
               <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
@@ -392,16 +480,12 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               </span>
             </div>
             <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
-              <input
-                aria-label={t.unitIn}
-                type="number"
+              <NumericField
+                ariaLabel={t.unitIn}
+                value={inches}
                 min={0}
                 max={11}
-                value={inches}
-                onChange={(e) => {
-                  const inc = parseInt(e.target.value, 10) || 0;
-                  update('heightCm', feetInchesToCm(feet, Math.max(0, Math.min(11, inc))));
-                }}
+                onValueChange={(inc) => update('heightCm', feetInchesToCm(feet, inc))}
                 className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
               />
               <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
@@ -448,17 +532,15 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </div>
 
         <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
-          <input
+          <NumericField
             id="weight-input"
-            type="number"
-            min={weightUnit === 'kg' ? 30 : 66}
-            max={weightUnit === 'kg' ? 200 : 440}
-            value={weightUnit === 'kg' ? profile.weightKg || '' : weightLb || ''}
-            onChange={(e) => {
-              const raw = parseFloat(e.target.value);
-              if (Number.isNaN(raw)) return;
+            value={weightUnit === 'kg' ? profile.weightKg : weightLb}
+            min={weightUnit === 'kg' ? 25 : 55}
+            max={weightUnit === 'kg' ? 220 : 485}
+            allowDecimal
+            onValueChange={(raw) => {
               const kg = weightUnit === 'kg' ? raw : lbToKg(raw);
-              update('weightKg', Math.min(220, Math.max(25, Math.round(kg * 10) / 10)));
+              update('weightKg', Math.round(kg * 10) / 10);
             }}
             className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
