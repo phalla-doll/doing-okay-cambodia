@@ -315,7 +315,7 @@ export const DistributionCurveSvg: React.FC<{
       viewBox={`0 0 ${width} ${height}`}
       className="w-full h-auto overflow-visible"
       role="img"
-      aria-label={`${youLabel}: ${userPercentile}th percentile`}
+      aria-label={`${youLabel}: ${userPercentile}%`}
     >
       <defs>
         <clipPath id={clipId}>

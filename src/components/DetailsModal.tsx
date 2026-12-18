@@ -132,7 +132,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {statsData.meta.sources.income.name} (
+              {t.sourceLabel}: {t.sourceNames.income} (
               {statsData.meta.sources.income.year})
             </p>
           </div>
@@ -155,8 +155,8 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                 userPercentile={stats.height.localPercentile}
                 accentColor="#4C38A3"
                 fillTint="#D1C7FA"
-                youLabel={`${t.youMarker} (${profile.heightCm} cm)`}
-                medianLabel={`${stats.height.localMeanCm} cm`}
+                youLabel={`${t.youMarker} (${profile.heightCm} ${t.heightUnitCm})`}
+                medianLabel={`${stats.height.localMeanCm} ${t.heightUnitCm}`}
               />
             </div>
 
@@ -167,7 +167,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                   {stats.height.localPercentile.toFixed(1)}%
                 </div>
                 <div className="text-[12px] text-[#6E6E66] mt-0.5 tabular-nums">
-                  {t.heightModal.cambodiaAvg}: {stats.height.localMeanCm} cm
+                  {t.heightModal.cambodiaAvg}: {stats.height.localMeanCm} {t.heightUnitCm}
                 </div>
               </div>
               <div className="rounded-[14px] bg-[#F7F7F4] p-3.5 border border-[#EAEAE3]">
@@ -177,14 +177,14 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                 </div>
                 <div className="text-[12px] text-[#6E6E66] mt-0.5 tabular-nums">
                   {t.heightModal.worldAvg}:{' '}
-                  {statsData.anthropometrics.heightCm.worldwide[profile.sex].mean} cm
+                  {statsData.anthropometrics.heightCm.worldwide[profile.sex].mean}{' '}
+                  {t.heightUnitCm}
                 </div>
               </div>
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {statsData.meta.sources.health.name} ·{' '}
-              {statsData.meta.sources.global.name}
+              {t.sourceLabel}: {t.sourceNames.health} · {t.sourceNames.global}
             </p>
           </div>
         );
@@ -206,8 +206,8 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                 userPercentile={stats.bmi.localPercentile}
                 accentColor="#1F5678"
                 fillTint="#B8DEF0"
-                youLabel={`${t.youMarker} (BMI ${stats.bmi.value})`}
-                medianLabel={`BMI ${stats.bmi.localMean}`}
+                youLabel={`${t.youMarker} (${stats.bmi.value})`}
+                medianLabel={`${t.medianMarker} ${stats.bmi.localMean}`}
               />
             </div>
 
@@ -302,7 +302,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {statsData.meta.sources.demographics.name} (
+              {t.sourceLabel}: {t.sourceNames.demographics} (
               {statsData.meta.sources.demographics.year})
             </p>
           </div>
@@ -356,7 +356,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </p>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {statsData.meta.sources.health.name}
+              {t.sourceLabel}: {t.sourceNames.health}
             </p>
           </div>
         );
@@ -406,8 +406,8 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {statsData.meta.sources.health.name} ·{' '}
-              {formatUsd(stats.monthlyUsd)}/mo
+              {t.sourceLabel}: {t.sourceNames.health} · {formatUsd(stats.monthlyUsd)}/
+              {t.monthUnit}
             </p>
           </div>
         );

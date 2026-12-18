@@ -7,14 +7,13 @@ import {
   formatTopPct,
   formatUsd,
 } from '../lib/stats';
-import { type Lang, translations } from '../lib/i18n';
+import { km as t } from '../lib/i18n';
 
 interface ShareCardModalProps {
   open: boolean;
   onClose: () => void;
   profile: UserProfile;
   stats: ComputedPerspective;
-  lang: Lang;
 }
 
 function drawRoundedRect(
@@ -39,16 +38,10 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
   onClose,
   profile,
   stats,
-  lang,
 }) => {
   const [hideSalary, setHideSalary] = useState(true);
-  const [cardLang, setCardLang] = useState<Lang>(lang);
   const [copied, setCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    setCardLang(lang);
-  }, [lang]);
 
   useEffect(() => {
     if (!open) return;
@@ -59,22 +52,19 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
-  const tUi = translations[lang];
-  const tCard = translations[cardLang];
-
   const exactSalaryStr = hideSalary
     ? undefined
     : profile.currency === 'KHR'
-      ? `${formatKhr(stats.monthlyKhr)}/${cardLang === 'km' ? 'ខែ' : 'mo'}`
-      : `${formatUsd(stats.monthlyUsd)}/${cardLang === 'km' ? 'ខែ' : 'mo'}`;
+      ? `${formatKhr(stats.monthlyKhr)}/${t.monthUnit}`
+      : `${formatUsd(stats.monthlyUsd)}/${t.monthUnit}`;
 
   const lines = [
     {
       bg: '#173324',
       fg: '#D8F871',
       sub: '#E6F1EA',
-      metric: `${tCard.topPrefix} ${formatTopPct(stats.income.areaTopPct)}`,
-      label: tCard.shareModal.cardIncomeLine(
+      metric: `${t.topPrefix} ${formatTopPct(stats.income.areaTopPct)}`,
+      label: t.shareModal.cardIncomeLine(
         formatTopPct(stats.income.areaTopPct),
         profile.area,
         exactSalaryStr
@@ -85,7 +75,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       fg: '#221A4E',
       sub: '#3A306F',
       metric: `${stats.height.localPercentile.toFixed(0)}%`,
-      label: tCard.shareModal.cardHeightLine(
+      label: t.shareModal.cardHeightLine(
         Math.round(stats.height.localPercentile),
         profile.sex
       ),
@@ -97,8 +87,8 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       metric:
         profile.education === 'primary_or_less'
           ? `${stats.education.selectedPct.toFixed(0)}%`
-          : `${tCard.topPrefix} ${formatTopPct(stats.education.atOrAbovePct)}`,
-      label: tCard.shareModal.cardEduLine(
+          : `${t.topPrefix} ${formatTopPct(stats.education.atOrAbovePct)}`,
+      label: t.shareModal.cardEduLine(
         Math.round(stats.education.higherThanPct),
         profile.education
       ),
@@ -108,7 +98,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       fg: '#431F0D',
       sub: '#6B3B22',
       metric: `${stats.relationships.selectedPct.toFixed(0)}%`,
-      label: tCard.shareModal.cardMarriageLine(
+      label: t.shareModal.cardMarriageLine(
         Math.round(stats.relationships.selectedPct),
         profile.marriage,
         stats.ageBucket
@@ -116,7 +106,6 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     },
   ];
 
-  // Render crisp 1080x1080 canvas card using Google Sans
   useEffect(() => {
     if (!open) return;
     const canvas = canvasRef.current;
@@ -130,11 +119,9 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       canvas.width = W;
       canvas.height = H;
 
-      // Soft warm canvas background
       ctx.fillStyle = '#F6F6F2';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle outer card frame
       drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 42);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
@@ -142,17 +129,14 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       ctx.strokeStyle = '#E6E6DF';
       ctx.stroke();
 
-      // Header tagline
       ctx.fillStyle = '#5F6D63';
       ctx.font = '600 24px "Google Sans", sans-serif';
-      ctx.fillText(`🇰🇭  ${tCard.shareModal.cardTagline}`, 104, 134);
+      ctx.fillText(`🇰🇭  ${t.shareModal.cardTagline}`, 104, 134);
 
-      // Big headline
       ctx.fillStyle = '#173324';
-      ctx.font = '700 58px "Google Sans", sans-serif';
-      ctx.fillText(tCard.shareModal.cardHeader, 104, 212);
+      ctx.font = '700 54px "Google Sans", sans-serif';
+      ctx.fillText(t.shareModal.cardHeader, 104, 212);
 
-      // 4 color-coded perspective rows
       const startY = 264;
       const rowH = 148;
       const gap = 22;
@@ -163,26 +147,22 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         ctx.fillStyle = item.bg;
         ctx.fill();
 
-        // Big metric
         ctx.fillStyle = item.fg;
-        ctx.font = '700 44px "Google Sans", sans-serif';
+        ctx.font = '700 42px "Google Sans", sans-serif';
         ctx.fillText(item.metric, 140, y + 66);
 
-        // Descriptive sentence
         ctx.fillStyle = item.sub;
-        ctx.font = '500 25px "Google Sans", sans-serif';
+        ctx.font = '500 24px "Google Sans", sans-serif';
         ctx.fillText(item.label, 140, y + 114, W - 280);
       });
 
-      // Closing reassurance
       ctx.fillStyle = '#2B2B27';
-      ctx.font = '600 25px "Google Sans", sans-serif';
-      ctx.fillText(tCard.shareModal.cardClosing, 104, 966);
+      ctx.font = '600 24px "Google Sans", sans-serif';
+      ctx.fillText(t.shareModal.cardClosing, 104, 966);
 
-      // Footer
       ctx.fillStyle = '#7C7C73';
       ctx.font = '400 20px "Google Sans", sans-serif';
-      ctx.fillText(tCard.shareModal.cardFooter, 104, 1004);
+      ctx.fillText(t.shareModal.cardFooter, 104, 1004);
     };
 
     if (document.fonts && document.fonts.ready) {
@@ -190,7 +170,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     } else {
       render();
     }
-  }, [open, cardLang, hideSalary, profile, stats, tCard]);
+  }, [open, hideSalary, profile, stats]);
 
   if (!open) return null;
 
@@ -200,23 +180,23 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `doing-okay-cambodia-${cardLang}.png`;
+    a.download = 'doing-okay-cambodia-km.png';
     a.click();
   };
 
   const handleCopyText = async () => {
     const summary = [
-      `🇰🇭 ${tCard.shareModal.cardHeader}`,
+      `🇰🇭 ${t.shareModal.cardHeader}`,
       ...lines.map((l) => `• ${l.label}`),
       '',
-      tCard.shareModal.cardClosing,
+      t.shareModal.cardClosing,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback ignored if clipboard blocked
+      // Ignore if clipboard unavailable
     }
   };
 
@@ -231,27 +211,25 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         className="w-full max-w-[600px] max-h-[92vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-xl flex flex-col gap-5"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="text-[20px] font-bold text-[#181816]">
-              {tUi.shareModal.title}
+              {t.shareModal.title}
             </h3>
             <p className="text-[13px] text-[#606058] mt-1">
-              {tUi.shareModal.subtitle}
+              {t.shareModal.subtitle}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={tUi.close}
+            aria-label={t.close}
             className="p-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Canvas Preview */}
         <div className="rounded-[20px] overflow-hidden border border-[#E6E6DF] bg-[#F6F6F2]">
           <canvas
             ref={canvasRef}
@@ -259,8 +237,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
           />
         </div>
 
-        {/* Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F7F7F4] rounded-[16px] p-4 border border-[#EAEAE3]">
+        <div className="flex items-center justify-between gap-4 bg-[#F7F7F4] rounded-[16px] p-4 border border-[#EAEAE3]">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
@@ -270,33 +247,15 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             />
             <span className="flex flex-col">
               <span className="text-[13px] font-semibold text-[#181816]">
-                {tUi.shareModal.hideExactSalary}
+                {t.shareModal.hideExactSalary}
               </span>
               <span className="text-[12px] text-[#64645C]">
-                {tUi.shareModal.hideExactSalaryDesc}
+                {t.shareModal.hideExactSalaryDesc}
               </span>
             </span>
           </label>
-
-          <div className="inline-flex items-center p-0.5 bg-[#EAEAE4] rounded-[9px] shrink-0 self-start sm:self-center">
-            {(['en', 'km'] as Lang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setCardLang(code)}
-                className={`px-3 py-1.5 text-[12px] font-semibold rounded-[7px] transition-all cursor-pointer whitespace-nowrap ${
-                  cardLang === code
-                    ? 'bg-white text-[#181816] shadow-xs'
-                    : 'text-[#5E5E57] hover:text-[#181816]'
-                }`}
-              >
-                {code === 'en' ? 'English' : 'ភាសាខ្មែរ'}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Actions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             type="button"
@@ -304,7 +263,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[12px] bg-[#173324] hover:bg-[#1F4430] text-[#D8F871] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-4 h-4 shrink-0" />
-            <span>{tUi.shareModal.downloadPng}</span>
+            <span>{t.shareModal.downloadPng}</span>
           </button>
 
           <button
@@ -315,12 +274,12 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             {copied ? (
               <>
                 <Check className="w-4 h-4 text-[#1E6B3A] shrink-0" />
-                <span>{tUi.shareModal.copied}</span>
+                <span>{t.shareModal.copied}</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 shrink-0" />
-                <span>{tUi.shareModal.copyText}</span>
+                <span>{t.shareModal.copyText}</span>
               </>
             )}
           </button>

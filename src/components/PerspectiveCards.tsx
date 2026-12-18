@@ -143,7 +143,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               </span>
               <div className="relative inline-flex items-center">
                 <select
-                  aria-label="Global income comparison mode"
+                  aria-label="របៀបប្រៀបធៀបប្រាក់ចំណូលសកល"
                   value={globalMode}
                   onChange={(e) =>
                     setGlobalMode(e.target.value as GlobalIncomeMode)
@@ -177,7 +177,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             </span>{' '}
             {t.medianPayPrefix}{' '}
             <span className="font-semibold text-[#D8F871] tabular-nums">
-              {medianDisplay}/{t.monthly === 'Monthly' ? 'mo' : 'ខែ'}
+              {medianDisplay}/{t.monthUnit}
             </span>{' '}
             <span className="text-white/70">
               · {t.forAgeGroup} {stats.ageBucket}
@@ -233,12 +233,12 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             <p className="text-[#3C336E] leading-snug">
               {Math.abs(stats.height.diffFromMeanCm) >= 0.4 && (
                 <span className="font-bold text-[#4C38A3] tabular-nums">
-                  {heightDiffAbs} cm{' '}
+                  {heightDiffAbs} {t.heightUnitCm}{' '}
                 </span>
               )}
               {heightRelation} {t.theAverageOf}{' '}
               <span className="font-semibold text-[#221A4E] tabular-nums">
-                {stats.height.localMeanCm} cm
+                {stats.height.localMeanCm} {t.heightUnitCm}
               </span>
             </p>
             <button

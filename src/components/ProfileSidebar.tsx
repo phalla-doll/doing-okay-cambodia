@@ -276,13 +276,13 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           <div className="h-6 w-px bg-[#E5E5DF] shrink-0" />
           <div className="relative shrink-0">
             <select
-              aria-label="Currency"
+              aria-label="រូបិយប័ណ្ណ"
               value={profile.currency}
               onChange={(e) => handleCurrencyChange(e.target.value as Currency)}
               className="appearance-none bg-transparent pl-3 pr-7 py-2.5 text-[13px] font-semibold text-[#232320] outline-none cursor-pointer"
             >
-              <option value="USD">USD</option>
-              <option value="KHR">KHR</option>
+              <option value="USD">{t.currencyUsd}</option>
+              <option value="KHR">{t.currencyKhr}</option>
             </select>
             <ChevronDown className="pointer-events-none w-3.5 h-3.5 text-[#6B6B63] absolute right-2 top-1/2 -translate-y-1/2" />
           </div>
@@ -292,8 +292,8 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <div className="flex items-center justify-between gap-2 text-[12px] text-[#66665E]">
           <span className="tabular-nums">
             {profile.currency === 'USD'
-              ? `≈ ${formatKhr(monthlyKhr)}/${t.monthly === 'Monthly' ? 'mo' : 'ខែ'}`
-              : `≈ ${formatUsd(monthlyUsd)}/${t.monthly === 'Monthly' ? 'mo' : 'ខែ'}`}
+              ? `≈ ${formatKhr(monthlyKhr)}/${t.monthUnit}`
+              : `≈ ${formatUsd(monthlyUsd)}/${t.monthUnit}`}
           </span>
           <div className="inline-flex items-center gap-2">
             {(['individual', 'household'] as IncomeScope[]).map((scope) => (
@@ -340,7 +340,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                   : 'text-[#62625B] hover:text-[#181816]'
               }`}
             >
-              ft / in
+              {t.heightUnitFtIn}
             </button>
             <button
               type="button"
@@ -351,7 +351,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                   : 'text-[#62625B] hover:text-[#181816]'
               }`}
             >
-              cm
+              {t.heightUnitCm}
             </button>
           </div>
         </div>
@@ -370,13 +370,15 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               }}
               className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
-            <span className="text-[13px] text-[#7A7A72] ml-2">cm</span>
+            <span className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0">
+              {t.heightUnitCm}
+            </span>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
               <input
-                aria-label="Feet"
+                aria-label={t.unitFt}
                 type="number"
                 min={4}
                 max={7}
@@ -387,11 +389,13 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 }}
                 className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
               />
-              <span className="text-[13px] text-[#7A7A72] ml-1">ft</span>
+              <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
+                {t.unitFt}
+              </span>
             </div>
             <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
               <input
-                aria-label="Inches"
+                aria-label={t.unitIn}
                 type="number"
                 min={0}
                 max={11}
@@ -402,7 +406,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 }}
                 className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
               />
-              <span className="text-[13px] text-[#7A7A72] ml-1">in</span>
+              <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
+                {t.unitIn}
+              </span>
             </div>
           </div>
         )}
@@ -427,7 +433,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                   : 'text-[#62625B] hover:text-[#181816]'
               }`}
             >
-              kg
+              {t.weightUnitKg}
             </button>
             <button
               type="button"
@@ -438,7 +444,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                   : 'text-[#62625B] hover:text-[#181816]'
               }`}
             >
-              lb
+              {t.weightUnitLb}
             </button>
           </div>
         </div>
@@ -458,7 +464,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             }}
             className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
-          <span className="text-[13px] text-[#7A7A72] ml-2">{weightUnit}</span>
+          <span className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0">
+            {weightUnit === 'kg' ? t.weightUnitKg : t.weightUnitLb}
+          </span>
         </div>
       </div>
 

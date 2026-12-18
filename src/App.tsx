@@ -5,7 +5,7 @@ import {
   computePerspective,
   statsData,
 } from './lib/stats';
-import { type Lang, translations } from './lib/i18n';
+import { km as t } from './lib/i18n';
 import { ProfileSidebar } from './components/ProfileSidebar';
 import {
   type DetailModalTopic,
@@ -15,7 +15,6 @@ import { DetailsModal } from './components/DetailsModal';
 import { ShareCardModal } from './components/ShareCardModal';
 
 const STORAGE_KEY = 'doing_okay_kh_profile_v1';
-const LANG_STORAGE_KEY = 'doing_okay_kh_lang_v1';
 
 const DEFAULT_PROFILE: UserProfile = {
   area: 'national',
@@ -44,22 +43,16 @@ function loadSavedProfile(): UserProfile {
   }
 }
 
-function loadSavedLang(): Lang {
-  try {
-    const raw = localStorage.getItem(LANG_STORAGE_KEY);
-    return raw === 'km' ? 'km' : 'en';
-  } catch {
-    return 'en';
-  }
-}
-
 export default function App() {
   const [profile, setProfile] = useState<UserProfile>(loadSavedProfile);
-  const [lang, setLang] = useState<Lang>(loadSavedLang);
   const [detailTopic, setDetailTopic] = useState<DetailModalTopic | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [presetIndex, setPresetIndex] = useState<number>(-1);
+
+  useEffect(() => {
+    document.documentElement.lang = 'km';
+  }, []);
 
   useEffect(() => {
     try {
@@ -69,16 +62,6 @@ export default function App() {
     }
   }, [profile]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-      document.documentElement.lang = lang;
-    } catch {
-      // Ignore storage issues
-    }
-  }, [lang]);
-
-  const t = translations[lang];
   const stats = useMemo(() => computePerspective(profile), [profile]);
 
   const handleProfileChange = (next: UserProfile) => {
@@ -114,11 +97,7 @@ export default function App() {
   };
 
   const activePresetLabel =
-    presetIndex >= 0
-      ? lang === 'km'
-        ? statsData.sampleProfiles[presetIndex].labelKm
-        : statsData.sampleProfiles[presetIndex].labelEn
-      : null;
+    presetIndex >= 0 ? statsData.sampleProfiles[presetIndex].labelKm : null;
 
   return (
     <div className="min-h-screen bg-[#F6F6F3] text-[#1A1A18] flex flex-col">
@@ -128,12 +107,12 @@ export default function App() {
           {/* Zone 1: Single-line wordmark */}
           <a
             href="#overview"
-            className="text-[17px] font-bold tracking-[-0.02em] text-[#173324] whitespace-nowrap shrink-0"
+            className="text-[17px] font-bold tracking-[-0.01em] text-[#173324] whitespace-nowrap shrink-0"
           >
             {t.brand}
           </a>
 
-          {/* Zone 2: 4 clean single-line nav links */}
+          {/* Zone 2: Clean single-line Khmer nav links */}
           <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#52524B]">
             <a
               href="#overview"
@@ -147,13 +126,6 @@ export default function App() {
             >
               {t.navRegional}
             </a>
-            <button
-              type="button"
-              onClick={() => setShareOpen(true)}
-              className="hover:text-[#173324] hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              {t.navShare}
-            </button>
             <a
               href="#sources"
               onClick={() => setSourcesOpen(true)}
@@ -163,14 +135,14 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: 1 primary action (Language switcher) */}
+          {/* Zone 3: 1 primary action */}
           <div className="flex items-center shrink-0">
             <button
               type="button"
-              onClick={() => setLang((prev) => (prev === 'en' ? 'km' : 'en'))}
+              onClick={() => setShareOpen(true)}
               className="px-4 py-2 rounded-[10px] bg-[#173324] hover:bg-[#214732] text-[#E3FA93] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              {t.langToggleLabel}
+              {t.navShareCta}
             </button>
           </div>
         </div>
@@ -246,7 +218,7 @@ export default function App() {
                     className="group rounded-[14px] bg-white border border-[#E4E4DC] hover:border-[#173324]/40 p-4 flex flex-col justify-between gap-2 transition-colors"
                   >
                     <div className="font-semibold text-[#181816] group-hover:text-[#173324] leading-snug">
-                      {src.name}
+                      {t.sourceNames[key] || src.name}
                     </div>
                     <div className="flex items-center justify-between text-[12px] text-[#707068]">
                       <span className="tabular-nums">{src.year}</span>
@@ -278,7 +250,6 @@ export default function App() {
         onClose={() => setShareOpen(false)}
         profile={profile}
         stats={stats}
-        lang={lang}
       />
     </div>
   );
