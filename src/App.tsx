@@ -166,6 +166,18 @@ export default function App() {
               >
                 {t.viewSourceCode}
               </a>
+              <span aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">
+                {t.madeBy}{' '}
+                <a
+                  href="https://manthaa.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#173324] hover:text-[#2A5C40] hover:underline underline-offset-4 transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] py-1 sm:py-0"
+                >
+                  Mantha
+                </a>
+              </span>
             </div>
 
             <button
