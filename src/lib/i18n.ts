@@ -197,6 +197,7 @@ export interface Translations {
   sourcesIntro: string;
   sourcesCaveat: string;
   privacyFooter: string;
+  viewSourceCode: string;
 }
 
 export const km: Translations = {
@@ -495,5 +496,6 @@ export const km: Translations = {
     'ការគណនាទាំងអស់ធ្វើឡើងលើម៉ាស៊ីនអ្នកផ្ទាល់ មិនផ្ញើទិន្នន័យទៅណាឡើយ។',
   sourcesCaveat:
     'កំណត់សម្គាល់៖ ចំណូលផ្អែកលើអង្កេតសេដ្ឋកិច្ចកម្ពុជា ២០២៤, ប្រាក់ខែគោលរោងចក្រ មករា ២០២៦ ($២១០) និងធនាគារពិភពលោក។ កម្ពស់ និងទម្ងន់ផ្អែកលើអង្កេតសុខភាពកម្ពុជា ២០២១–២២ និងអង្គការសុខភាពពិភពលោក។ អាពាហ៍ពិពាហ៍ និងការសិក្សាផ្អែកលើជំរឿនប្រជាជន។',
-  privacyFooter: 'គ្មានការចូលគណនី · ទិន្នន័យរក្សាទុកតែលើម៉ាស៊ីនអ្នកប៉ុណ្ណោះ',
+  privacyFooter: 'គ្មានការចូលគណនី · មិនរក្សាទុកទិន្នន័យរបស់អ្នក',
+  viewSourceCode: 'ចូលមើលកូដ',
 };

@@ -177,9 +177,18 @@ export default function App() {
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-[13px] text-[#55554E]">
+            <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#55554E]">
               <Lock className="w-3.5 h-3.5 text-[#173324] shrink-0" />
               <span>{t.privacyFooter}</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://github.com/phalla-doll/doing-okay-cambodia"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#173324] hover:text-[#2A5C40] hover:underline underline-offset-4 transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] whitespace-nowrap"
+              >
+                {t.viewSourceCode}
+              </a>
             </div>
 
             <button
