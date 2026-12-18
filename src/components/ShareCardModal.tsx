@@ -693,48 +693,14 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         curY += ch + cardGap;
       }
 
-      // Footer Brand Emblem + Brand Name centered cleanly
+      // Footer Brand Name centered cleanly
       const footerCenterY = curY + 28;
       ctx.font = '700 22px "Google Sans", sans-serif';
-      const brandWidth = ctx.measureText(t.brand).width;
-      const badgeSize = 32;
-      const totalFooterW = badgeSize + 12 + brandWidth;
-      const footerStartX = (W - totalFooterW) / 2;
-
-      // Circular dark forest green emblem with lime bell curve icon
-      const emblemCx = footerStartX + badgeSize / 2;
-      const emblemCy = footerCenterY;
-      ctx.beginPath();
-      ctx.arc(emblemCx, emblemCy, badgeSize / 2, 0, Math.PI * 2);
       ctx.fillStyle = '#133424';
-      ctx.fill();
-
-      ctx.strokeStyle = '#D8F871';
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(emblemCx - 9, emblemCy + 5);
-      ctx.bezierCurveTo(
-        emblemCx - 4,
-        emblemCy + 5,
-        emblemCx - 3,
-        emblemCy - 6,
-        emblemCx,
-        emblemCy - 6
-      );
-      ctx.bezierCurveTo(
-        emblemCx + 3,
-        emblemCy - 6,
-        emblemCx + 4,
-        emblemCy + 5,
-        emblemCx + 9,
-        emblemCy + 5
-      );
-      ctx.stroke();
-
-      ctx.fillStyle = '#181816';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(t.brand, footerStartX + badgeSize + 12, footerCenterY + 1);
+      ctx.fillText(t.brand, W / 2, footerCenterY);
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
     };
 
