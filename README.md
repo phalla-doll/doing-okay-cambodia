@@ -4,6 +4,7 @@ An interactive, privacy-first Khmer-language web application that helps people i
 
 Enter your age, sex, income, height, weight, relationship status, education, and everyday assets to see where you stand — with **zero sign-in, zero backend storage, and zero tracking**. Every calculation runs entirely in your browser.
 
+**Live Site:** [doingokay.manthaexperiment.fyi](https://doingokay.manthaexperiment.fyi/)  
 **Repository:** [github.com/phalla-doll/doing-okay-cambodia](https://github.com/phalla-doll/doing-okay-cambodia)
 
 ---

@@ -1,5 +1,7 @@
 {
-  "name": "react-example",
+  "name": "doing-okay-cambodia",
+  "description": "Compare your income, height, BMI, marriage timeline, education, and everyday assets against Cambodian, regional Asian, and global population data.",
+  "homepage": "https://doingokay.manthaexperiment.fyi/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
