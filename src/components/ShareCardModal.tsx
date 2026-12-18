@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Download, Share2, Check } from 'lucide-react';
+import { X, Download, Share2, Copy, Check } from 'lucide-react';
 import {
   type ComputedPerspective,
   type UserProfile,
@@ -284,6 +284,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     education: false,
   });
   const [showAnswers, setShowAnswers] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<'idle' | 'copied' | 'error'>('idle');
   const [shareFeedback, setShareFeedback] = useState<'idle' | 'copied' | 'shared'>('idle');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -768,6 +769,28 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     a.click();
   };
 
+  const handleCopyImage = async () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      if (!navigator.clipboard || !('ClipboardItem' in window)) {
+        throw new Error('Clipboard image unsupported');
+      }
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, 'image/png')
+      );
+      if (!blob) throw new Error('Blob failed');
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': blob }),
+      ]);
+      setCopyFeedback('copied');
+      setTimeout(() => setCopyFeedback('idle'), 2200);
+    } catch {
+      setCopyFeedback('error');
+      setTimeout(() => setCopyFeedback('idle'), 2500);
+    }
+  };
+
   const handleShare = async () => {
     const canvas = canvasRef.current;
     const summaryLines: string[] = [t.brand];
@@ -974,21 +997,43 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
               </button>
             </div>
 
-            {/* Bottom Buttons: Save PNG + Share */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <button
-                type="button"
-                onClick={handleDownload}
-                className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>រក្សាទុករូប</span>
-              </button>
+            {/* Bottom Buttons: Save PNG + Copy Image + Share */}
+            <div className="flex flex-col gap-2.5 pt-2">
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>រក្សាទុករូប</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyImage}
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {copyFeedback === 'copied' ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#1E6B3A] shrink-0" />
+                      <span>បានចម្លងរូប</span>
+                    </>
+                  ) : copyFeedback === 'error' ? (
+                    <span>មិនគាំទ្រ</span>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 shrink-0" />
+                      <span>ចម្លងរូប</span>
+                    </>
+                  )}
+                </button>
+              </div>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 {shareFeedback === 'copied' ? (
                   <>
