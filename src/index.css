@@ -256,6 +256,36 @@
   animation: motion-check-pop var(--duration-fast) var(--ease-bounce) both;
 }
 
+/* Regional card background flag — emerges from top-right and fades smoothly to transparent left/bottom */
+.regional-flag-bg {
+  opacity: 0.28;
+  transform-origin: top right;
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 95% at 96% 8%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.62) 38%,
+    rgba(0, 0, 0, 0.16) 68%,
+    rgba(0, 0, 0, 0) 92%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 95% at 96% 8%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.62) 38%,
+    rgba(0, 0, 0, 0.16) 68%,
+    rgba(0, 0, 0, 0) 92%
+  );
+  transition:
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-bounce-strong);
+}
+.group:hover .regional-flag-bg {
+  opacity: 0.38;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-quick) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

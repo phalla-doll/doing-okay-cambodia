@@ -27,7 +27,7 @@ import {
   RulerBar,
   SegmentedMeter,
 } from './VisualBars';
-import { CountryFlag } from './CountryFlag';
+import { CountryFlag, getFlagSvgUrl } from './CountryFlag';
 
 export type DetailModalTopic =
   | 'income'
@@ -522,18 +522,31 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           {stats.income.regionalPeers.map((peer) => (
             <div
               key={peer.id}
-              className="rounded-[14px] sm:rounded-[16px] bg-[#F7F7F4] border border-[#EAEAE3] p-3.5 sm:p-4 flex flex-col gap-2.5 sm:gap-3"
+              className="group relative overflow-hidden rounded-[14px] sm:rounded-[16px] bg-[#F7F7F4] border border-[#EAEAE3] p-3.5 sm:p-4 flex flex-col gap-2.5 sm:gap-3"
             >
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[14px] font-semibold text-[#181816] min-w-0">
+              <img
+                src={getFlagSvgUrl(peer.code)}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                crossOrigin="anonymous"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+                className="pointer-events-none select-none absolute top-0 right-0 w-[78%] sm:w-[74%] h-[80%] object-cover object-center regional-flag-bg"
+              />
+
+              <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[14px] font-semibold text-[#181816] min-w-0">
                 <CountryFlag code={peer.code} size="md" />
                 <span className="truncate">{t.regionalCountryNames[peer.id] || peer.id}</span>
               </span>
 
-              <div className="text-[19px] sm:text-[24px] font-bold text-[#133424] leading-[1.2] tabular-nums">
+              <div className="relative z-10 text-[19px] sm:text-[24px] font-bold text-[#133424] leading-[1.2] tabular-nums">
                 {t.topPrefix} {formatTopPct(peer.topPct)}
               </div>
 
-              <div className="h-1.5 w-full rounded-full bg-[#E3E4DC] overflow-hidden">
+              <div className="relative z-10 h-1.5 w-full rounded-full bg-[#E3E4DC]/90 overflow-hidden">
                 <div
                   className="h-full w-full bg-[#245C3C] motion-bar-fill"
                   style={{
@@ -542,7 +555,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
                 />
               </div>
 
-              <div className="flex flex-col gap-0.5 text-[11.5px] sm:text-[12px] text-[#64645C] tabular-nums">
+              <div className="relative z-10 flex flex-col gap-0.5 text-[11.5px] sm:text-[12px] text-[#64645C] tabular-nums">
                 <span className="truncate">
                   {t.regionalEquivLabel} {formatUsd(peer.equivalentLocalUsd)}/
                   {t.monthUnit}
