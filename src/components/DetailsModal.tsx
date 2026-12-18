@@ -100,7 +100,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {[
                 { label: t.incomeModal.nationalRank, top: stats.income.nationalTopPct },
                 { label: t.incomeModal.urbanRank, top: stats.income.urbanTopPct },
@@ -108,12 +108,12 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-[14px] bg-[#F7F7F4] p-3.5 border border-[#EAEAE3]"
+                  className="rounded-[12px] sm:rounded-[14px] bg-[#F7F7F4] p-2.5 sm:p-3.5 border border-[#EAEAE3] min-w-0"
                 >
-                  <div className="text-[12px] text-[#62625A] truncate">
+                  <div className="text-[11.5px] sm:text-[12px] text-[#62625A] truncate">
                     {item.label}
                   </div>
-                  <div className="text-[18px] sm:text-[20px] font-bold text-[#133424] mt-1 leading-snug tabular-nums">
+                  <div className="text-[15px] sm:text-[20px] font-bold text-[#133424] mt-1 leading-snug tabular-nums">
                     {t.topPrefix} {formatTopPct(item.top)}
                   </div>
                 </div>
@@ -125,25 +125,25 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                 {t.incomeModal.benchmarksTitle}
               </h4>
               <div className="divide-y divide-[#EFEFEA] border-y border-[#EFEFEA] text-[13px]">
-                <div className="py-2.5 flex items-center justify-between gap-4">
+                <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span className="text-[#4F4F48]">{t.incomeModal.minWageLabel}</span>
                   <span className="font-semibold text-[#181816] tabular-nums whitespace-nowrap">
                     $210 · {formatKhr(210 * 4050)}
                   </span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
+                <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span className="text-[#4F4F48]">{t.incomeModal.nationalMedianLabel}</span>
                   <span className="font-semibold text-[#181816] tabular-nums whitespace-nowrap">
                     ~$225 · {formatKhr(225 * 4050)}
                   </span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
+                <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span className="text-[#4F4F48]">{t.incomeModal.taxThresholdLabel}</span>
                   <span className="font-semibold text-[#181816] tabular-nums whitespace-nowrap">
                     1,500,000 ៛ (~$370)
                   </span>
                 </div>
-                <div className="py-2.5 flex items-center justify-between gap-4">
+                <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span className="text-[#4F4F48]">{t.incomeModal.ppAvgLabel}</span>
                   <span className="font-semibold text-[#181816] tabular-nums whitespace-nowrap">
                     $370 – $500
@@ -398,19 +398,20 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
   return (
     <div
       data-state={backdropState}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4 motion-backdrop"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[3px] p-0 sm:p-4 motion-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         data-state={modalState}
-        className="w-full max-w-[540px] max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5 motion-modal"
+        className="w-full sm:max-w-[540px] max-h-[90dvh] sm:max-h-[88vh] overflow-y-auto overscroll-contain bg-white rounded-t-[24px] rounded-b-none sm:rounded-[24px] border-t sm:border border-[#E5E5DF] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 shadow-2xl flex flex-col gap-4 sm:gap-5 motion-modal"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-[20px] font-bold text-[#181816] leading-snug">
+        <div className="w-10 h-1 rounded-full bg-[#D8D8D0] mx-auto sm:hidden shrink-0" aria-hidden="true" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-[18px] sm:text-[20px] font-bold text-[#181816] leading-snug">
               {title}
             </h3>
             <p className="text-[13px] text-[#606058] mt-1 leading-relaxed">
@@ -421,7 +422,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="p-2 -mt-1 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 -mt-2 -mr-2 sm:-mt-1 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>

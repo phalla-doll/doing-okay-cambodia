@@ -100,6 +100,21 @@
     transform var(--duration-fast) var(--ease-smooth-out);
 }
 
+@media (max-width: 639px) {
+  .motion-modal {
+    transform: translateY(16px);
+  }
+  .motion-modal[data-state="entering"] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: none;
+  }
+  .motion-modal[data-state="open"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Symmetric accordion (250ms both ways) */
 .motion-accordion {
   display: grid;

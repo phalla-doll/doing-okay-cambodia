@@ -18,7 +18,7 @@ export const MoneyBillsBar: React.FC<BarProps> = ({
 
   return (
     <div
-      className="grid grid-cols-10 gap-1.5 w-full max-w-[272px]"
+      className="grid grid-cols-10 gap-1 sm:gap-1.5 w-full max-w-[320px] sm:max-w-[272px]"
       aria-hidden="true"
     >
       {Array.from({ length: 10 }).map((_, idx) => {
@@ -184,7 +184,7 @@ export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
     'M12 20.6l-1.45-1.32C5.4 14.66 2 11.58 2 7.8 2 4.72 4.42 2.4 7.5 2.4c1.74 0 3.41.81 4.5 2.09C13.09 3.21 14.76 2.4 16.5 2.4 19.58 2.4 22 4.72 22 7.8c0 3.78-3.4 6.86-8.55 11.49L12 20.6z';
 
   return (
-    <div className="flex items-center gap-1.5" aria-hidden="true">
+    <div className="grid grid-cols-10 gap-1 sm:gap-1.5 w-full max-w-[280px]" aria-hidden="true">
       {Array.from({ length: 10 }).map((_, idx) => {
         const fill = Math.max(0, Math.min(1, filledUnits - idx));
         const clipId = `${baseId}-h-${idx}`;
@@ -192,7 +192,7 @@ export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
           <svg
             key={idx}
             viewBox="0 0 24 24"
-            className="w-[22px] h-[22px] shrink-0"
+            className="w-full aspect-square max-w-[22px] shrink-0"
           >
             <defs>
               <clipPath id={clipId}>

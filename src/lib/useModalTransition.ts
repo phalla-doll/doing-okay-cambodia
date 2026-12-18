@@ -38,6 +38,15 @@ export function useModalTransition(isOpen: boolean) {
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
   return {
     mounted: phase !== 'closed',
     phase,

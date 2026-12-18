@@ -902,36 +902,37 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
   return (
     <div
       data-state={backdropState}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4 motion-backdrop"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[3px] p-0 sm:p-4 motion-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         data-state={modalState}
-        className="w-full max-w-[820px] max-h-[92vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5 motion-modal"
+        className="w-full sm:max-w-[820px] max-h-[92dvh] sm:max-h-[92vh] overflow-y-auto overscroll-contain bg-white rounded-t-[24px] rounded-b-none sm:rounded-[24px] border-t sm:border border-[#E5E5DF] px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 shadow-2xl flex flex-col gap-4 sm:gap-5 motion-modal"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-10 h-1 rounded-full bg-[#D8D8D0] mx-auto sm:hidden shrink-0" aria-hidden="true" />
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4">
-          <h3 className="text-[22px] font-bold tracking-[-0.015em] text-[#181816]">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-[19px] sm:text-[22px] font-bold tracking-[-0.015em] text-[#181816]">
             ចែករំលែកលទ្ធផល
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="p-2 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer"
+            className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* 2-Column Body matching reference screenshot */}
-        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-5 sm:gap-6 items-stretch">
           {/* Left: Crisp Live Preview of Generated Card */}
           <div className="flex items-center justify-center">
-            <div className="w-full rounded-[20px] overflow-hidden border border-[#DFE0D8] bg-[#F6F7F1] shadow-xs">
+            <div className="w-full max-w-[340px] md:max-w-none rounded-[16px] sm:rounded-[20px] overflow-hidden border border-[#DFE0D8] bg-[#F6F7F1] shadow-xs">
               <canvas
                 ref={canvasRef}
                 className="w-full h-auto block"
@@ -940,14 +941,14 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
           </div>
 
           {/* Right: Checkboxes + Privacy toggle + Bottom Action Buttons */}
-          <div className="flex flex-col justify-between gap-6 py-1">
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-3">
+          <div className="flex flex-col justify-between gap-5 sm:gap-6 py-0.5 sm:py-1">
+            <div className="flex flex-col gap-4 sm:gap-5">
+              <div className="flex flex-col gap-2 sm:gap-3">
                 <span className="text-[13px] font-medium text-[#64645C]">
                   បញ្ចូលក្នុងរូបភាព
                 </span>
 
-                <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-1 gap-x-3 gap-y-1.5 sm:gap-y-3">
                   {sectionOptions.map(({ key, label }) => {
                     const checked = selected[key];
                     return (
@@ -957,7 +958,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                         role="checkbox"
                         aria-checked={checked}
                         onClick={() => toggleSection(key)}
-                        className="flex items-center gap-3 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
+                        className="flex items-center gap-2.5 sm:gap-3 min-h-[38px] sm:min-h-0 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
                       >
                         <span
                           className={`w-[20px] h-[20px] rounded-[5px] flex items-center justify-center motion-control shrink-0 ${
@@ -970,7 +971,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                             <Check className="w-3.5 h-3.5 stroke-[2.8] animate-check-pop" />
                           )}
                         </span>
-                        <span className="text-[15px] font-medium text-[#181816]">
+                        <span className="text-[14.5px] sm:text-[15px] font-medium text-[#181816]">
                           {label}
                         </span>
                       </button>
@@ -987,7 +988,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                 role="checkbox"
                 aria-checked={showAnswers}
                 onClick={() => setShowAnswers((prev) => !prev)}
-                className="flex items-start gap-3 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
+                className="flex items-start gap-3 min-h-[44px] sm:min-h-0 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
               >
                 <span
                   className={`mt-0.5 w-[20px] h-[20px] rounded-[5px] flex items-center justify-center motion-control shrink-0 ${
@@ -1001,10 +1002,10 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                   )}
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="text-[15px] font-medium text-[#181816]">
+                  <span className="text-[14.5px] sm:text-[15px] font-medium text-[#181816]">
                     បង្ហាញចម្លើយរបស់ខ្ញុំ
                   </span>
-                  <span className="text-[13px] text-[#66665E] leading-relaxed">
+                  <span className="text-[12.5px] sm:text-[13px] text-[#66665E] leading-relaxed">
                     បន្ថែមអាយុ និងតួលេខជាក់ស្តែងរបស់អ្នកលើលទ្ធផលដែលបានជ្រើស។
                   </span>
                 </span>
@@ -1012,12 +1013,12 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             </div>
 
             {/* Bottom Buttons: Save PNG + Copy Image + Share */}
-            <div className="flex flex-col gap-2.5 pt-2">
+            <div className="flex flex-col gap-2.5 pt-1 sm:pt-2">
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 py-2.5 px-3 sm:px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[13.5px] sm:text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span>រក្សាទុករូប</span>
@@ -1026,7 +1027,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyImage}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 py-2.5 px-3 sm:px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[13.5px] sm:text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
                 >
                   {copyFeedback === 'copied' ? (
                     <>
@@ -1059,7 +1060,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleShare}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
+                className="w-full min-h-[48px] sm:min-h-0 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
               >
                 {shareFeedback === 'copied' ? (
                   <>

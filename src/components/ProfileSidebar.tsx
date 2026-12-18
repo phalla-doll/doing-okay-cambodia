@@ -204,16 +204,16 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
   const aboveTaxExempt = monthlyKhr >= TAX_EXEMPT_KHR;
 
   return (
-    <aside className="bg-white rounded-[24px] border border-[#E7E7E2] p-6 flex flex-col gap-5 h-fit lg:sticky lg:top-6">
+    <aside className="bg-white rounded-[20px] sm:rounded-[24px] border border-[#E7E7E2] p-4 sm:p-6 flex flex-col gap-4 sm:gap-5 h-fit lg:sticky lg:top-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[20px] font-bold text-[#181816] leading-snug">
+        <h1 className="text-[19px] sm:text-[20px] font-bold text-[#181816] leading-snug">
           {t.aboutYou}
         </h1>
         <button
           type="button"
           onClick={onReset}
-          className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] motion-control cursor-pointer py-1 px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] whitespace-nowrap shrink-0"
+          className="group inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] motion-control cursor-pointer py-1 px-2.5 sm:px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-bounce-strong)] group-hover:-rotate-45 group-hover:duration-[var(--duration-quick)] group-hover:ease-[var(--ease-smooth-out)]" />
           <span>{t.reset}</span>
@@ -238,7 +238,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           onChange={(areaKey) => update('area', areaKey)}
           containerClassName="p-1 bg-[#F1F1EC] rounded-[11px]"
           thumbClassName="rounded-[8px]"
-          buttonClassName="h-[34px] px-2 text-[12.5px] font-medium rounded-[8px] truncate"
+          buttonClassName="h-[38px] sm:h-[34px] px-2 text-[12.5px] font-medium rounded-[8px] truncate"
           options={(['national', 'urban', 'rural'] as Area[]).map((areaKey) => ({
             value: areaKey,
             label: t.areaShort[areaKey],
@@ -255,14 +255,14 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.age}
           </label>
-          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 sm:px-3.5 bg-white transition-colors">
             <NumericField
               id="age-input"
               value={profile.age}
               min={15}
               max={90}
               onValueChange={(v) => update('age', v)}
-              className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+              className="w-full text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
             <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.years}
@@ -282,7 +282,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               id="sex-select"
               value={profile.sex}
               onChange={(e) => update('sex', e.target.value as Sex)}
-              className="w-full h-[44px] appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#133424] rounded-[12px] px-3.5 pr-9 text-[15px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
+              className="w-full h-[44px] appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#133424] rounded-[12px] px-3 sm:px-3.5 pr-9 text-[16px] sm:text-[15px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
             >
               <option value="male">{t.sexOptions.male}</option>
               <option value="female">{t.sexOptions.female}</option>
@@ -306,6 +306,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           <SlidingSegmentedControl<IncomePeriod>
             value={profile.period}
             onChange={handlePeriodChange}
+            buttonClassName="px-2.5 py-1.5 sm:py-1 text-[12px] font-medium rounded-[6px] whitespace-nowrap shrink-0"
             options={[
               { value: 'monthly', label: t.monthly },
               { value: 'yearly', label: t.yearly },
@@ -323,7 +324,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             allowDecimal={profile.currency === 'USD'}
             placeholder="0"
             onValueChange={(v) => update('incomeAmount', v)}
-            className="w-full h-full px-3.5 text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+            className="w-full h-full px-3 sm:px-3.5 text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
           <div className="h-6 w-px bg-[#E5E5DF] shrink-0" />
           <div className="relative shrink-0 h-full flex items-center">
@@ -331,7 +332,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               aria-label="រូបិយប័ណ្ណ"
               value={profile.currency}
               onChange={(e) => handleCurrencyChange(e.target.value as Currency)}
-              className="h-full appearance-none bg-transparent pl-3 pr-7 text-[13px] font-semibold text-[#232320] outline-none cursor-pointer"
+              className="h-full appearance-none bg-transparent pl-3 pr-7 text-[16px] sm:text-[13px] font-semibold text-[#232320] outline-none cursor-pointer"
             >
               <option value="USD">{t.currencyUsd}</option>
               <option value="KHR">{t.currencyKhr}</option>
@@ -341,7 +342,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </div>
 
         {/* Live dual-currency conversion + Individual/Household scope */}
-        <div className="flex items-center justify-between gap-2 text-[12px] text-[#66665E]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[12px] text-[#66665E]">
           <span className="tabular-nums">
             {profile.currency === 'USD'
               ? `≈ ${formatKhr(monthlyKhr)}/${t.monthUnit}`
@@ -353,7 +354,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 key={scope}
                 type="button"
                 onClick={() => update('incomeScope', scope)}
-                className={`text-[12px] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                className={`py-1.5 sm:py-0 px-0.5 -my-1.5 sm:my-0 text-[12px] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                   profile.incomeScope === scope
                     ? 'font-semibold text-[#173324] underline underline-offset-4'
                     : 'text-[#76766D] hover:text-[#181816]'
@@ -385,7 +386,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.height}
           </label>
-          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 sm:px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
             <NumericField
               id="height-input"
               value={profile.heightCm}
@@ -393,7 +394,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               max={230}
               allowDecimal
               onValueChange={(v) => update('heightCm', v)}
-              className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+              className="w-full text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
             <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.heightUnitCm}
@@ -408,7 +409,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.weight}
           </label>
-          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 sm:px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
             <NumericField
               id="weight-input"
               value={profile.weightKg}
@@ -416,7 +417,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               max={220}
               allowDecimal
               onValueChange={(kg) => update('weightKg', Math.round(kg * 10) / 10)}
-              className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+              className="w-full text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
             <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.weightUnitKg}
@@ -434,11 +435,12 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </span>
 
         {/* Marriage */}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
           <span className="text-[13px] text-[#4C4C45]">{t.marriage}</span>
           <SlidingSegmentedControl<MarriageStatus>
             value={profile.marriage}
             onChange={(status) => update('marriage', status)}
+            buttonClassName="px-2.5 py-1.5 sm:py-1 text-[12px] font-medium rounded-[6px] whitespace-nowrap shrink-0"
             options={(['never', 'before', 'now'] as MarriageStatus[]).map((status) => ({
               value: status,
               label: t.marriageOptions[status],
@@ -447,11 +449,12 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </div>
 
         {/* Children */}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
           <span className="text-[13px] text-[#4C4C45]">{t.children}</span>
           <SlidingSegmentedControl<ChildrenCount>
             value={profile.children}
             onChange={(c) => update('children', c)}
+            buttonClassName="px-2.5 py-1.5 sm:py-1 text-[12px] font-medium rounded-[6px] whitespace-nowrap shrink-0"
             options={(['none', 'one_two', 'three_plus'] as ChildrenCount[]).map((c) => ({
               value: c,
               label: t.childrenOptions[c],
@@ -468,7 +471,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             onChange={(lvl) => update('education', lvl)}
             containerClassName="p-0.5 bg-[#F2F2EE] rounded-[9px]"
             thumbClassName="rounded-[7px]"
-            buttonClassName="px-2 py-1.5 text-[12px] font-medium rounded-[7px] truncate"
+            buttonClassName="px-2 py-2 sm:py-1.5 text-[12px] font-medium rounded-[7px] truncate"
             options={(
               ['primary_or_less', 'secondary', 'bachelor_plus'] as EducationLevel[]
             ).map((lvl) => ({
@@ -484,7 +487,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <span className="text-[13px] font-semibold text-[#232320]">
           {t.assetsLabel}
         </span>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 sm:gap-1.5">
           {ASSET_KEYS.map((key) => {
             const active = profile.assets.includes(key);
             return (
@@ -493,7 +496,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 type="button"
                 onClick={() => toggleAsset(key)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-[12px] font-medium motion-control cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-[9px] text-[12.5px] sm:text-[12px] font-medium motion-control cursor-pointer border whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#173324] text-[#E6FA9C] border-[#173324]'
                     : 'bg-[#F6F6F2] text-[#4A4A43] border-[#E4E4DC] hover:border-[#C7C7BD]'
@@ -512,7 +515,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <button
           type="button"
           onClick={onRandomProfile}
-          className="group w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[12px] bg-[#E3F3C8] hover:bg-[#D5ECB0] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
+          className="group w-full min-h-[46px] sm:min-h-0 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[12px] bg-[#E3F3C8] hover:bg-[#D5ECB0] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
         >
           <Shuffle className="w-4 h-4 shrink-0 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-bounce-strong)] group-hover:scale-110 group-hover:duration-[var(--duration-quick)] group-hover:ease-[var(--ease-smooth-out)]" />
           <span className="truncate">{t.tryRandom}</span>
@@ -530,7 +533,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <button
           type="button"
           onClick={onOpenShare}
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[12px] bg-[#F5F5F1] hover:bg-[#ECECE6] text-[#1C1C19] border border-[#E2E2DA] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap"
+          className="w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[12px] bg-[#F5F5F1] hover:bg-[#ECECE6] text-[#1C1C19] border border-[#E2E2DA] text-[13.5px] sm:text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap"
         >
           <Share2 className="w-4 h-4 shrink-0" />
           <span>{t.shareCardBtn}</span>

@@ -103,11 +103,11 @@ export default function App() {
     <div className="min-h-screen bg-[#F6F6F3] text-[#1A1A18] flex flex-col">
       {/* Strict 3-Zone Top Navigation Bar */}
       <header className="w-full border-b border-[#E6E6DF] bg-[#F6F6F3]/95 backdrop-blur-xs">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Single-line brand lockup */}
           <a
             href="#overview"
-            className="text-[16px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
+            className="text-[15.5px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap min-w-0 truncate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
           >
             {t.brand}
           </a>
@@ -140,7 +140,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              className="px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
+              className="min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
             >
               {t.navShareCta}
             </button>
@@ -149,8 +149,8 @@ export default function App() {
       </header>
 
       {/* Main Split Workspace */}
-      <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[368px_minmax(0,1fr)] gap-6 items-start">
+      <main className="flex-1 w-full max-w-[1320px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[368px_minmax(0,1fr)] gap-4 sm:gap-6 items-start">
           <ProfileSidebar
             profile={profile}
             onChange={handleProfileChange}
@@ -173,11 +173,11 @@ export default function App() {
       {/* Collapsible Data Transparency Footer */}
       <footer
         id="sources"
-        className="w-full border-t border-[#E6E6DF] bg-[#F1F1EC] mt-10"
+        className="w-full border-t border-[#E6E6DF] bg-[#F1F1EC] mt-8 sm:mt-10"
       >
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#55554E]">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-6 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-[#55554E]">
               <Lock className="w-3.5 h-3.5 text-[#173324] shrink-0" />
               <span>{t.privacyFooter}</span>
               <span aria-hidden="true">·</span>
@@ -185,7 +185,7 @@ export default function App() {
                 href="https://github.com/phalla-doll/doing-okay-cambodia"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#173324] hover:text-[#2A5C40] hover:underline underline-offset-4 transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] whitespace-nowrap"
+                className="font-medium text-[#173324] hover:text-[#2A5C40] hover:underline underline-offset-4 transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] whitespace-nowrap py-1 sm:py-0"
               >
                 {t.viewSourceCode}
               </a>
@@ -195,7 +195,7 @@ export default function App() {
               type="button"
               onClick={() => setSourcesOpen((prev) => !prev)}
               aria-expanded={sourcesOpen}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1.5 sm:py-0 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span key={sourcesOpen ? 'hide' : 'show'} className="animate-text-swap">
                 {sourcesOpen ? t.sourcesToggleHide : t.sourcesToggleShow}
