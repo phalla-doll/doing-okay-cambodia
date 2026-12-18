@@ -7,8 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm install --legacy-peer-deps   # plain `npm install` fails: esbuild ^0.25 conflicts with Vite 8's optional peer range
 npm run dev                      # Vite dev server on http://localhost:3000 (binds 0.0.0.0)
-npm run build                    # production bundle into dist/
+npm run build                    # production bundle into dist/ (also injects Cloudflare Web Analytics)
 npm run lint                     # type-check only (tsc --noEmit); there is no ESLint
+npx wrangler deploy              # deploy dist/ to Cloudflare Workers (doingokay.manthaexperiment.fyi)
 ```
 
 There is no test suite and no test runner. Use `npm run lint` to check changes.
@@ -31,6 +32,12 @@ Consequences for changes:
 - `ShareCardModal` draws the PNG share card by hand on an HTML5 canvas at 3× scale. It does not render React components, so a UI change on the cards does not change the share card.
 - `ProfileSidebar` normalizes Khmer numerals (`០–៩`) in numeric input to ASCII digits.
 - Styling uses Tailwind utility classes with literal hex colors. Motion tokens, animations and flag masks are in `src/index.css`.
+
+## Deployment & SEO
+
+- Hosted on Cloudflare Workers static assets at `https://doingokay.manthaexperiment.fyi/` via `wrangler.jsonc` (`assets.directory: "./dist"`, `not_found_handling: "single-page-application"`).
+- `vite.config.ts` includes a build-only `inject-cloudflare-analytics` plugin (`apply: 'build'`) that injects the Cloudflare Web Analytics beacon into `dist/index.html` without running in local dev.
+- `public/` contains static SEO, icon, and PWA files (`og-image.png`, `favicon.svg`, PNG icons, `robots.txt`, `sitemap.xml`, `site.webmanifest`) copied directly into `dist/`.
 
 ## Google AI Studio origin
 

@@ -1,8 +1,10 @@
 # តើអ្នកធ្វើល្អបានកម្រិតណា? — Doing Okay Cambodia
 
+![តើអ្នកធ្វើល្អបានកម្រិតណា? — Doing Okay Cambodia](public/og-image.png)
+
 An interactive, privacy-first Khmer-language web application that helps people in Cambodia put their life metrics into perspective against national, urban/rural, regional Asian, and global population data.
 
-Enter your age, sex, income, height, weight, relationship status, education, and everyday assets to see where you stand — with **zero sign-in, zero backend storage, and zero tracking**. Every calculation runs entirely in your browser.
+Enter your age, sex, income, height, weight, relationship status, education, and everyday assets to see where you stand — with **zero sign-in, zero backend storage, and zero cookies**. Every calculation runs entirely in your browser.
 
 **Live Site:** [doingokay.manthaexperiment.fyi](https://doingokay.manthaexperiment.fyi/)  
 **Repository:** [github.com/phalla-doll/doing-okay-cambodia](https://github.com/phalla-doll/doing-okay-cambodia)
@@ -76,6 +78,7 @@ All reference benchmarks are bundled statically in [`src/data/cambodia-stats.jso
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`) with custom CSS motion tokens
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Typography:** Google Sans (with full Khmer script support)
+- **Hosting & Analytics:** [Cloudflare Workers](https://workers.cloudflare.com/) static assets + cookie-free [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)
 
 ---
 
@@ -83,9 +86,16 @@ All reference benchmarks are bundled statically in [`src/data/cambodia-stats.jso
 
 ```text
 .
-├── index.html                           # App entry point, Khmer lang & metadata
+├── index.html                           # App entry point, Khmer lang, SEO & JSON-LD metadata
 ├── package.json                         # Scripts and dependencies
-├── vite.config.ts                       # Vite + React + Tailwind v4 configuration
+├── vite.config.ts                       # Vite + React + Tailwind v4 + prod analytics injection
+├── wrangler.jsonc                       # Cloudflare Workers static assets & custom domain config
+├── public/                              # Static SEO, PWA & icon assets copied into dist/
+│   ├── og-image.png                     # 1200×630 Open Graph / Twitter social preview image
+│   ├── favicon.svg                      # Vector favicon (+ PNG/Apple Touch/PWA icon sizes)
+│   ├── robots.txt                       # Crawler directives & sitemap pointer
+│   ├── sitemap.xml                      # XML sitemap for doingokay.manthaexperiment.fyi
+│   └── site.webmanifest                 # Web app manifest
 └── src/
     ├── main.tsx                         # React root mount
     ├── App.tsx                          # Top bar, split workspace, collapsible sources footer
@@ -122,11 +132,25 @@ git clone https://github.com/phalla-doll/doing-okay-cambodia.git
 cd doing-okay-cambodia
 
 # 2. Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # 3. Start the development server (http://localhost:3000)
 npm run dev
 ```
+
+### Deployment (Cloudflare Workers)
+
+The production site is served as Cloudflare Workers static assets configured in [`wrangler.jsonc`](wrangler.jsonc) under the custom domain `doingokay.manthaexperiment.fyi` (with `not_found_handling: "single-page-application"`).
+
+```bash
+# Build production bundle (injects Cloudflare Web Analytics beacon into dist/index.html)
+npm run build
+
+# Deploy dist/ to Cloudflare Workers
+npx wrangler deploy
+```
+
+> **Note:** The Cloudflare Web Analytics beacon is injected only during `npm run build` (via [`vite.config.ts`](vite.config.ts)), so local `npm run dev` sessions do not send traffic.
 
 ### Available Scripts
 
