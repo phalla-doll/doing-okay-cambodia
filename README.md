@@ -149,4 +149,4 @@ npm run dev
 
 ## Privacy
 
-This application does not use accounts, databases, cookies, or third-party analytics. All calculations happen locally in the browser, and form preferences are stored only in your browser's `localStorage` so your inputs stay intact across refreshes. Clearing site data or clicking **សារថ្មី (Reset)** restores the default values immediately.
+This application does not use accounts, databases, or cookies. All profile inputs and calculations happen locally in the browser, and form preferences are stored only in your browser's `localStorage` so your inputs stay intact across refreshes. Clearing site data or clicking **សារថ្មី (Reset)** restores the default values immediately. The live deployment uses cookie-free [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) for aggregate pageview metrics only — no personal or profile data is ever sent.
