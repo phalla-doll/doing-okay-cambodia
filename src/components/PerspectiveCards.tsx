@@ -99,15 +99,13 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
   return (
     <div id="overview" className="flex flex-col gap-5 min-w-0">
       {/* 1. INCOME HERO CARD — Deep Forest Green + Chartreuse Lime */}
-      <section className="rounded-[24px] bg-[#173324] text-white p-6 sm:p-7 flex flex-col gap-6">
+      <section className="rounded-[24px] bg-[#133424] text-white p-6 sm:p-7 flex flex-col gap-6">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-white/95">
-            <Banknote className="w-5 h-5 text-[#D8F871] shrink-0" />
-            <h2 className="text-[18px] font-semibold tracking-[-0.01em]">
-              {t.incomeTitle}
-            </h2>
+          <div className="flex items-center gap-2 text-white/95">
+            <Banknote className="w-[18px] h-[18px] text-[#D8F871] shrink-0" />
+            <h2 className="text-[16px] font-semibold">{t.incomeTitle}</h2>
           </div>
-          <span className="text-[12px] text-[#A4C1AF] whitespace-nowrap">
+          <span className="text-[12.5px] text-[#A4C1AF] whitespace-nowrap">
             {t.areaShort[profile.area]} ·{' '}
             {profile.incomeScope === 'household' ? t.household : t.individual}
           </span>
@@ -117,10 +115,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-0">
           {/* Left: Cambodia / Selected Area */}
           <div className="flex flex-col gap-3 md:pr-8 md:border-r md:border-white/12">
-            <div className="text-[44px] sm:text-[50px] font-bold leading-[1.02] tracking-[-0.03em] text-[#D8F871] tabular-nums">
+            <div className="text-[38px] sm:text-[44px] font-bold leading-[1.18] text-[#D8F871] tabular-nums">
               {t.topPrefix} {formatTopPct(stats.income.areaTopPct)}
             </div>
-            <div className="flex items-center gap-2 text-[14px] text-white/90">
+            <div className="min-h-[28px] flex items-center gap-2 text-[14px] text-white/90">
               <CountryFlag code="kh" className="ring-white/25" />
               <span>{areaTargetLabel}</span>
             </div>
@@ -134,10 +132,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
 
           {/* Right: Worldwide */}
           <div className="flex flex-col gap-3 md:pl-8">
-            <div className="text-[44px] sm:text-[50px] font-bold leading-[1.02] tracking-[-0.03em] text-[#D8F871] tabular-nums">
+            <div className="text-[38px] sm:text-[44px] font-bold leading-[1.18] text-[#D8F871] tabular-nums">
               {t.topPrefix} {formatTopPct(worldIncomeTopPct)}
             </div>
-            <div className="flex items-center flex-wrap gap-2.5 text-[14px] text-white/90">
+            <div className="min-h-[28px] flex items-center flex-wrap gap-2.5 text-[14px] text-white/90">
               <span className="inline-flex items-center gap-1.5">
                 <Globe className="w-4 h-4 text-white/75 shrink-0" />
                 <span>{t.worldwide}</span>
@@ -149,7 +147,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
                   onChange={(e) =>
                     setGlobalMode(e.target.value as GlobalIncomeMode)
                   }
-                  className="appearance-none bg-white/10 hover:bg-white/15 border border-white/20 rounded-[8px] pl-2.5 pr-7 py-1 text-[12px] font-medium text-white/95 outline-none cursor-pointer transition-colors"
+                  className="appearance-none bg-white/10 hover:bg-white/16 border border-white/20 rounded-[8px] pl-2.5 pr-7 py-1 text-[12px] font-medium text-white/95 outline-none cursor-pointer transition-colors"
                 >
                   <option value="ppp" className="text-[#181816] bg-white">
                     {t.priceAdjusted}
@@ -187,7 +185,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           <button
             type="button"
             onClick={() => onOpenDetails('income')}
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-white/90 hover:text-[#D8F871] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-white/90 hover:text-[#D8F871] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{t.details}</span>
             <ChevronRight className="w-4 h-4" />
@@ -195,31 +193,31 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
         </div>
       </section>
 
-      {/* 2. HEIGHT & WEIGHT / BMI ROW */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* 2. HEIGHT & WEIGHT ROW (Pixel-aligned internal baselines) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
         {/* HEIGHT — Soft Lavender */}
-        <section className="rounded-[24px] bg-[#E5E0FF] text-[#221A4E] p-6 flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
+        <section className="rounded-[24px] bg-[#E5E0FF] text-[#221A4E] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2 text-[#2F2566]">
-              <Ruler className="w-4 h-4 shrink-0" />
-              <h2 className="text-[17px] font-semibold">{t.heightTitle}</h2>
+              <Ruler className="w-[18px] h-[18px] shrink-0" />
+              <h2 className="text-[16px] font-semibold">{t.heightTitle}</h2>
             </div>
 
-            <div>
-              <div className="text-[42px] sm:text-[46px] font-bold leading-[1.04] tracking-[-0.03em] text-[#221A4E] tabular-nums">
+            <div className="flex flex-col gap-1">
+              <div className="text-[34px] sm:text-[38px] font-bold leading-[1.18] text-[#221A4E] tabular-nums">
                 {t.topPrefix} {formatTopPct(stats.height.localTopPct)}
               </div>
-              <p className="mt-1.5 flex items-center gap-2 text-[14px] text-[#352C68]">
+              <p className="flex items-center gap-2 text-[14px] text-[#352C68]">
                 <CountryFlag code="kh" />
                 <span>{t.ofSexInCambodia(profile.sex)}</span>
               </p>
             </div>
 
-            <div className="pt-1.5">
+            <div className="h-9 flex items-center">
               <RulerBar percent={stats.height.localPercentile} />
             </div>
 
-            <div className="flex items-center justify-between pt-1 text-[14px] text-[#352C68]">
+            <div className="flex items-center justify-between text-[14px] text-[#352C68]">
               <span className="inline-flex items-center gap-1.5">
                 <Globe className="w-4 h-4 text-[#523FA8]" />
                 <span>{t.worldwide}</span>
@@ -230,8 +228,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             </div>
           </div>
 
-          <div className="pt-3.5 border-t border-[#221A4E]/10 flex items-center justify-between gap-3 text-[13px]">
-            <p className="text-[#3C336E] leading-snug">
+          <div className="pt-4 border-t border-[#221A4E]/10 flex items-center justify-between gap-3 text-[13px]">
+            <p className="text-[#3C336E] leading-relaxed">
               {Math.abs(stats.height.diffFromMeanCm) >= 0.4 && (
                 <span className="font-bold text-[#4C38A3] tabular-nums">
                   {heightDiffAbs} {t.heightUnitCm}{' '}
@@ -253,29 +251,29 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           </div>
         </section>
 
-        {/* WEIGHT / BMI — Soft Ice Sky Blue */}
-        <section className="rounded-[24px] bg-[#DCF0F9] text-[#173549] p-6 flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
+        {/* WEIGHT — Soft Ice Sky Blue */}
+        <section className="rounded-[24px] bg-[#DCF0F9] text-[#173549] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2 text-[#1E445D]">
-              <Dumbbell className="w-4 h-4 shrink-0" />
-              <h2 className="text-[17px] font-semibold">{t.weightTitle}</h2>
+              <Dumbbell className="w-[18px] h-[18px] shrink-0" />
+              <h2 className="text-[16px] font-semibold">{t.weightTitle}</h2>
             </div>
 
-            <div>
-              <div className="text-[42px] sm:text-[46px] font-bold leading-[1.04] tracking-[-0.03em] text-[#173549] tabular-nums">
+            <div className="flex flex-col gap-1">
+              <div className="text-[34px] sm:text-[38px] font-bold leading-[1.18] text-[#173549] tabular-nums">
                 {t.topPrefix} {formatTopPct(stats.bmi.localTopPct)}
               </div>
-              <p className="mt-1.5 flex items-center gap-2 text-[14px] text-[#284E67]">
+              <p className="flex items-center gap-2 text-[14px] text-[#284E67]">
                 <CountryFlag code="kh" />
                 <span>{t.ofSexByBmi(profile.sex)}</span>
               </p>
             </div>
 
-            <div className="pt-0.5">
+            <div className="h-9 flex items-center">
               <BarbellBar percent={stats.bmi.localPercentile} />
             </div>
 
-            <div className="flex items-center justify-between pt-1 text-[14px] text-[#284E67]">
+            <div className="flex items-center justify-between text-[14px] text-[#284E67]">
               <span className="inline-flex items-center gap-1.5">
                 <Globe className="w-4 h-4 text-[#275B7A]" />
                 <span>{t.worldwide}</span>
@@ -286,8 +284,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             </div>
           </div>
 
-          <div className="pt-3.5 border-t border-[#173549]/10 flex items-center justify-between gap-3 text-[13px]">
-            <p className="text-[#274B63] leading-snug">
+          <div className="pt-4 border-t border-[#173549]/10 flex items-center justify-between gap-3 text-[13px]">
+            <p className="text-[#274B63] leading-relaxed">
               {t.bmiLabel}{' '}
               <span className="font-bold text-[#1C5577] tabular-nums">
                 {stats.bmi.value}
@@ -314,24 +312,24 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
       <section className="rounded-[24px] bg-[#FCE7D2] text-[#431F0D] p-6 sm:p-7 flex flex-col gap-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[#522813]">
-            <Heart className="w-4 h-4 shrink-0" />
-            <h2 className="text-[17px] font-semibold">
+            <Heart className="w-[18px] h-[18px] shrink-0" />
+            <h2 className="text-[16px] font-semibold">
               {t.relationshipsTitle}
             </h2>
           </div>
-          <span className="text-[12px] text-[#845034] whitespace-nowrap">
-            {t.sexOptions[profile.sex]} · {stats.ageBucket}
+          <span className="text-[12.5px] text-[#845034] whitespace-nowrap">
+            {t.sexOptions[profile.sex]} · {t.forAgeGroup} {stats.ageBucket}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           {/* Left hero stat + hearts bar */}
           <div className="flex flex-col gap-3 md:pr-6 md:border-r md:border-[#431F0D]/12">
-            <div>
-              <div className="text-[44px] sm:text-[48px] font-bold leading-[1.02] tracking-[-0.03em] text-[#431F0D] tabular-nums">
+            <div className="flex flex-col gap-1">
+              <div className="text-[38px] sm:text-[44px] font-bold leading-[1.15] text-[#431F0D] tabular-nums">
                 {stats.relationships.selectedPct.toFixed(1)}%
               </div>
-              <p className="mt-1 text-[14px] text-[#6A3920]">
+              <p className="text-[14px] text-[#6A3920]">
                 {marriageHeadlineSub}
               </p>
             </div>
@@ -371,7 +369,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
                 </div>
               );
             })}
-            <p className="pt-1.5 text-[12px] text-[#7D4D33]">
+            <p className="pt-1 text-[12.5px] text-[#7D4D33]">
               {t.childrenNote(
                 stats.relationships.selectedChildrenPct,
                 profile.children,
@@ -381,8 +379,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           </div>
         </div>
 
-        <div className="pt-3.5 border-t border-[#431F0D]/10 flex flex-wrap items-center justify-between gap-3 text-[13px]">
-          <p className="text-[#693A21] leading-snug">
+        <div className="pt-4 border-t border-[#431F0D]/10 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+          <p className="text-[#693A21] leading-relaxed">
             {t.marriageFooter(
               stats.relationships.breakdown.now,
               profile.sex,
@@ -403,22 +401,22 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
       </section>
 
       {/* 4. CAMBODIA-SPECIFIC PERSPECTIVE ROW: Education & Everyday Assets */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
         {/* EDUCATION — Soft Botanical Sage */}
-        <section className="rounded-[24px] bg-[#E3F1E6] text-[#173B23] p-6 flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
+        <section className="rounded-[24px] bg-[#E3F1E6] text-[#173B23] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2 text-[#1D4C2D]">
-              <GraduationCap className="w-4 h-4 shrink-0" />
-              <h2 className="text-[17px] font-semibold">{t.educationTitle}</h2>
+              <GraduationCap className="w-[18px] h-[18px] shrink-0" />
+              <h2 className="text-[16px] font-semibold">{t.educationTitle}</h2>
             </div>
 
-            <div>
-              <div className="text-[40px] sm:text-[44px] font-bold leading-[1.04] tracking-[-0.03em] text-[#173B23] tabular-nums">
+            <div className="flex flex-col gap-1">
+              <div className="text-[34px] sm:text-[38px] font-bold leading-[1.18] text-[#173B23] tabular-nums">
                 {profile.education === 'primary_or_less'
                   ? `${stats.education.selectedPct.toFixed(1)}%`
                   : `${t.topPrefix} ${formatTopPct(stats.education.atOrAbovePct)}`}
               </div>
-              <p className="mt-1.5 text-[14px] text-[#2A583A]">
+              <p className="text-[14px] text-[#2A583A]">
                 {t.educationRankSub(profile.education, profile.area)}
               </p>
             </div>
@@ -436,8 +434,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             </div>
           </div>
 
-          <div className="pt-3.5 border-t border-[#173B23]/10 flex items-center justify-between gap-3 text-[13px]">
-            <p className="text-[#295538] leading-snug">
+          <div className="pt-4 border-t border-[#173B23]/10 flex items-center justify-between gap-3 text-[13px]">
+            <p className="text-[#295538] leading-relaxed">
               {profile.education === 'primary_or_less'
                 ? t.educationPrimaryNote(stats.education.selectedPct)
                 : t.educationHigherThan(stats.education.higherThanPct, profile.area)}
@@ -454,18 +452,18 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
         </section>
 
         {/* EVERYDAY ASSETS — Soft Warm Sand */}
-        <section className="rounded-[24px] bg-[#F5EEDD] text-[#3B2D14] p-6 flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
+        <section className="rounded-[24px] bg-[#F5EEDD] text-[#3B2D14] p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2 text-[#4E3C1C]">
-              <Laptop className="w-4 h-4 shrink-0" />
-              <h2 className="text-[17px] font-semibold">{t.assetsTitle}</h2>
+              <Laptop className="w-[18px] h-[18px] shrink-0" />
+              <h2 className="text-[16px] font-semibold">{t.assetsTitle}</h2>
             </div>
 
-            <div>
-              <div className="text-[40px] sm:text-[44px] font-bold leading-[1.04] tracking-[-0.03em] text-[#3B2D14] tabular-nums">
+            <div className="flex flex-col gap-1">
+              <div className="text-[34px] sm:text-[38px] font-bold leading-[1.18] text-[#3B2D14] tabular-nums">
                 {rarestAsset ? `${rarestAsset.pct.toFixed(1)}%` : '—'}
               </div>
-              <p className="mt-1.5 text-[14px] text-[#5E4A25]">
+              <p className="text-[14px] text-[#5E4A25]">
                 {rarestAsset
                   ? t.assetsRarestSub(rarestAsset.key, rarestAsset.pct, profile.area)
                   : t.assetsNoneSub}
@@ -481,8 +479,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             </div>
           </div>
 
-          <div className="pt-3.5 border-t border-[#3B2D14]/10 flex items-center justify-between gap-3 text-[13px]">
-            <p className="text-[#624E2A] leading-snug">
+          <div className="pt-4 border-t border-[#3B2D14]/10 flex items-center justify-between gap-3 text-[13px]">
+            <p className="text-[#624E2A] leading-relaxed">
               {profile.assets.length > 0
                 ? profile.assets
                     .map(
@@ -511,7 +509,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
         className="rounded-[24px] bg-white border border-[#E7E7E2] p-6 sm:p-7 flex flex-col gap-5"
       >
         <div className="flex flex-col gap-1">
-          <h2 className="text-[18px] font-bold tracking-[-0.015em] text-[#181816]">
+          <h2 className="text-[17px] font-bold text-[#181816]">
             {t.regionalTitle}
           </h2>
           <p className="text-[13px] text-[#616159]">{t.regionalSubtitle}</p>
@@ -521,32 +519,33 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           {stats.income.regionalPeers.map((peer) => (
             <div
               key={peer.id}
-              className="rounded-[16px] bg-[#F7F7F4] border border-[#EAEAE3] p-4 flex flex-col gap-2.5"
+              className="rounded-[16px] bg-[#F7F7F4] border border-[#EAEAE3] p-4 flex flex-col gap-3"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181816]">
-                  <CountryFlag code={peer.code} size="md" />
-                  <span>{t.regionalCountryNames[peer.id] || peer.id}</span>
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181816]">
+                <CountryFlag code={peer.code} size="md" />
+                <span>{t.regionalCountryNames[peer.id] || peer.id}</span>
+              </span>
 
-              <div className="text-[28px] font-bold tracking-[-0.025em] text-[#173324] leading-none tabular-nums">
+              <div className="text-[24px] font-bold text-[#133424] leading-[1.2] tabular-nums">
                 {t.topPrefix} {formatTopPct(peer.topPct)}
               </div>
 
               <div className="h-1.5 w-full rounded-full bg-[#E3E4DC] overflow-hidden">
                 <div
-                  className="h-full bg-[#2B6644] transition-[width] duration-200"
-                  style={{ width: `${Math.min(100, Math.max(4, peer.percentile))}%` }}
+                  className="h-full bg-[#245C3C] transition-[width] duration-200"
+                  style={{
+                    width: `${Math.min(100, Math.max(4, peer.percentile))}%`,
+                  }}
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[11.5px] text-[#64645C] tabular-nums pt-0.5">
+              <div className="flex flex-col gap-0.5 text-[12px] text-[#64645C] tabular-nums">
                 <span>
-                  {t.regionalEquivLabel}: {formatUsd(peer.equivalentLocalUsd)}
+                  {t.regionalEquivLabel} {formatUsd(peer.equivalentLocalUsd)}/
+                  {t.monthUnit}
                 </span>
-                <span>
-                  {t.medianPayOf} {formatUsd(peer.medianUsd)}
+                <span className="text-[#7D7D74]">
+                  {t.medianPayOf} {formatUsd(peer.medianUsd)}/{t.monthUnit}
                 </span>
               </div>
             </div>

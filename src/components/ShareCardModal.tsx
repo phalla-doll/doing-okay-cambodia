@@ -604,29 +604,31 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             ctx.textAlign = 'left';
           }
 
-          // Big percentage on left + concise 2-line description on right
+          // Big percentage on left + concise 2-line description on right aligned with grid
           ctx.fillStyle = '#BC4A1E';
-          ctx.font = '700 48px "Google Sans", sans-serif';
+          ctx.font = '700 46px "Google Sans", sans-serif';
           ctx.fillText(
             `${stats.relationships.selectedPct.toFixed(1)}%`,
             leftColX,
-            curY + 106
+            curY + 104
           );
 
           ctx.fillStyle = '#4B2310';
-          ctx.font = '500 20px "Google Sans", sans-serif';
+          ctx.font = '500 19px "Google Sans", sans-serif';
           ctx.fillText(
             `នៃ${sexWord}អាយុ ${stats.ageBucket} ឆ្នាំ`,
-            rightColX - 40,
-            curY + 86
+            rightColX,
+            curY + 84,
+            colW
           );
           ctx.fillStyle = '#6E3C22';
           ctx.fillText(
             showAnswers
               ? t.marriageFull[profile.marriage]
               : 'មានស្ថានភាពដូចគ្នា',
-            rightColX - 40,
-            curY + 114
+            rightColX,
+            curY + 114,
+            colW
           );
 
           // Full-width row of 18 hearts
@@ -659,7 +661,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
           }
 
           ctx.fillStyle = '#173E25';
-          ctx.font = '700 40px "Google Sans", sans-serif';
+          ctx.font = '700 38px "Google Sans", sans-serif';
           const eduHero =
             profile.education === 'primary_or_less'
               ? `${stats.education.selectedPct.toFixed(1)}%`
@@ -670,9 +672,9 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
           ctx.font = '500 19px "Google Sans", sans-serif';
           ctx.fillText(
             t.educationRankSub(profile.education, profile.area),
-            rightColX - 40,
+            rightColX,
             curY + 90,
-            colW + 40
+            colW
           );
 
           drawEducationSegments(

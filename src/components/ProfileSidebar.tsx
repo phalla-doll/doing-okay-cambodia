@@ -216,46 +216,32 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
     <aside className="bg-white rounded-[24px] border border-[#E7E7E2] p-6 flex flex-col gap-5 h-fit lg:sticky lg:top-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[22px] font-bold tracking-[-0.02em] text-[#181816]">
+        <h1 className="text-[20px] font-bold text-[#181816] leading-snug">
           {t.aboutYou}
         </h1>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] transition-colors cursor-pointer py-1 px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173324] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] transition-colors cursor-pointer py-1 px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>{t.reset}</span>
         </button>
       </div>
 
-      {/* Location / Area comparison */}
+      {/* Location / Area comparison (clean single control with Cambodia flag) */}
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor="area-select"
-          className="text-[13px] font-semibold text-[#232320]"
-        >
-          {t.locationLabel}
-        </label>
-        <div className="relative">
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center">
-            <CountryFlag code="kh" size="md" />
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[13px] font-semibold text-[#232320]">
+            {t.locationLabel}
           </span>
-          <select
-            id="area-select"
-            value={profile.area}
-            onChange={(e) => update('area', e.target.value as Area)}
-            className="w-full appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#173324] rounded-[12px] pl-11 pr-9 py-2.5 text-[14px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
-          >
-            <option value="national">{t.areaLong.national}</option>
-            <option value="urban">{t.areaLong.urban}</option>
-            <option value="rural">{t.areaLong.rural}</option>
-          </select>
-          <ChevronDown className="pointer-events-none w-4 h-4 text-[#6B6B63] absolute right-3.5 top-1/2 -translate-y-1/2" />
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#5C5C55]">
+            <CountryFlag code="kh" />
+            <span>កម្ពុជា</span>
+          </span>
         </div>
-        {/* Quick area switcher segmented buttons */}
         <div
-          className="grid grid-cols-3 gap-1 p-1 bg-[#F2F2EE] rounded-[10px]"
+          className="grid grid-cols-3 gap-1 p-1 bg-[#F1F1EC] rounded-[11px]"
           role="group"
           aria-label={t.locationLabel}
         >
@@ -266,9 +252,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 key={areaKey}
                 type="button"
                 onClick={() => update('area', areaKey)}
-                className={`py-1.5 px-2 text-[12px] font-medium rounded-[7px] transition-all cursor-pointer truncate ${
+                className={`h-[34px] px-2 text-[12.5px] font-medium rounded-[8px] transition-all cursor-pointer truncate focus-visible:outline-2 focus-visible:outline-[#133424] ${
                   active
-                    ? 'bg-white text-[#181816] shadow-xs'
+                    ? 'bg-white text-[#181816] shadow-xs font-semibold'
                     : 'text-[#5C5C55] hover:text-[#181816]'
                 }`}
               >
@@ -288,7 +274,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.age}
           </label>
-          <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
             <NumericField
               id="age-input"
               value={profile.age}
@@ -315,7 +301,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               id="sex-select"
               value={profile.sex}
               onChange={(e) => update('sex', e.target.value as Sex)}
-              className="w-full appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#173324] rounded-[12px] px-3.5 pr-9 py-2.5 text-[15px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
+              className="w-full h-[44px] appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#133424] rounded-[12px] px-3.5 pr-9 text-[15px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
             >
               <option value="male">{t.sexOptions.male}</option>
               <option value="female">{t.sexOptions.female}</option>
@@ -355,7 +341,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </div>
 
         {/* Income input + Currency dropdown */}
-        <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] bg-white transition-colors overflow-hidden">
+        <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] bg-white transition-colors overflow-hidden">
           <NumericField
             id="income-input"
             value={profile.incomeAmount}
@@ -364,15 +350,15 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             allowDecimal={profile.currency === 'USD'}
             placeholder="0"
             onValueChange={(v) => update('incomeAmount', v)}
-            className="w-full px-3.5 py-2.5 text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+            className="w-full h-full px-3.5 text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
           <div className="h-6 w-px bg-[#E5E5DF] shrink-0" />
-          <div className="relative shrink-0">
+          <div className="relative shrink-0 h-full flex items-center">
             <select
               aria-label="រូបិយប័ណ្ណ"
               value={profile.currency}
               onChange={(e) => handleCurrencyChange(e.target.value as Currency)}
-              className="appearance-none bg-transparent pl-3 pr-7 py-2.5 text-[13px] font-semibold text-[#232320] outline-none cursor-pointer"
+              className="h-full appearance-none bg-transparent pl-3 pr-7 text-[13px] font-semibold text-[#232320] outline-none cursor-pointer"
             >
               <option value="USD">{t.currencyUsd}</option>
               <option value="KHR">{t.currencyKhr}</option>
@@ -450,7 +436,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         </div>
 
         {heightUnit === 'cm' ? (
-          <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
             <NumericField
               id="height-input"
               value={profile.heightCm}
@@ -466,7 +452,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
+            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white">
               <NumericField
                 ariaLabel={t.unitFt}
                 value={feet}
@@ -479,7 +465,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 {t.unitFt}
               </span>
             </div>
-            <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3 py-2.5 bg-white">
+            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white">
               <NumericField
                 ariaLabel={t.unitIn}
                 value={inches}
@@ -505,7 +491,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.weight}
           </label>
-          <div className="inline-flex items-center p-0.5 bg-[#F2F2EE] rounded-[8px]">
+          <div className="inline-flex items-center p-0.5 bg-[#F1F1EC] rounded-[8px]">
             <button
               type="button"
               onClick={() => setWeightUnit('kg')}
@@ -531,7 +517,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center border border-[#DCDCD5] focus-within:border-[#173324] rounded-[12px] px-3.5 py-2.5 bg-white transition-colors">
+        <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
           <NumericField
             id="weight-input"
             value={weightUnit === 'kg' ? profile.weightKg : weightLb}

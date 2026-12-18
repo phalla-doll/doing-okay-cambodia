@@ -102,34 +102,48 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F6F6F3] text-[#1A1A18] flex flex-col">
       {/* Strict 3-Zone Top Navigation Bar */}
-      <header className="w-full border-b border-[#E7E7E1] bg-[#F6F6F3]/95 backdrop-blur-xs">
+      <header className="w-full border-b border-[#E6E6DF] bg-[#F6F6F3]/95 backdrop-blur-xs">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line wordmark */}
+          {/* Zone 1: Single-line brand lockup */}
           <a
             href="#overview"
-            className="text-[17px] font-bold tracking-[-0.01em] text-[#173324] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
           >
-            {t.brand}
+            <svg
+              viewBox="0 0 28 28"
+              className="w-7 h-7 shrink-0"
+              aria-hidden="true"
+            >
+              <circle cx="14" cy="14" r="14" fill="#133424" />
+              <path
+                d="M6.5 18.2C10.2 18.2 11.4 9.5 14 9.5C16.6 9.5 17.8 18.2 21.5 18.2"
+                fill="none"
+                stroke="#D8F871"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span>{t.brand}</span>
           </a>
 
           {/* Zone 2: Clean single-line Khmer nav links */}
           <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#52524B]">
             <a
               href="#overview"
-              className="hover:text-[#173324] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.navOverview}
             </a>
             <a
               href="#regional"
-              className="hover:text-[#173324] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.navRegional}
             </a>
             <a
               href="#sources"
               onClick={() => setSourcesOpen(true)}
-              className="hover:text-[#173324] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.navSources}
             </a>
@@ -140,7 +154,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              className="px-4 py-2 rounded-[10px] bg-[#173324] hover:bg-[#214732] text-[#E3FA93] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
             >
               {t.navShareCta}
             </button>
@@ -150,7 +164,7 @@ export default function App() {
 
       {/* Main Split Workspace */}
       <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[372px_minmax(0,1fr)] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[368px_minmax(0,1fr)] gap-6 items-start">
           <ProfileSidebar
             profile={profile}
             onChange={handleProfileChange}

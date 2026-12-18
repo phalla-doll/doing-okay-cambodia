@@ -6,7 +6,6 @@ import {
   type UserProfile,
   formatKhr,
   formatTopPct,
-  formatUsd,
   statsData,
 } from '../lib/stats';
 import type { Translations } from '../lib/i18n';
@@ -47,32 +46,50 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
 
   if (!topic) return null;
 
-  const renderContent = () => {
+  const getHeader = () => {
+    switch (topic) {
+      case 'income':
+        return { title: t.incomeModal.title, subtitle: t.incomeModal.subtitle };
+      case 'height':
+        return { title: t.heightModal.title, subtitle: t.heightModal.subtitle };
+      case 'weight':
+        return { title: t.weightModal.title, subtitle: t.weightModal.subtitle };
+      case 'relationships':
+        return {
+          title: t.relationshipsModal.title,
+          subtitle: t.relationshipsModal.subtitle,
+        };
+      case 'education':
+        return {
+          title: t.educationModal.title,
+          subtitle: t.educationModal.subtitle,
+        };
+      case 'assets':
+        return {
+          title: t.assetsModal.title,
+          subtitle: `${t.assetsModal.subtitle} (${t.areaShort[profile.area]})`,
+        };
+    }
+  };
+
+  const { title, subtitle } = getHeader();
+
+  const renderBody = () => {
     switch (topic) {
       case 'income':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.incomeModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.incomeModal.subtitle}
-              </p>
-            </div>
-
+          <>
             <div className="rounded-[16px] bg-[#F7F7F4] p-4 border border-[#EBEBE4]">
               <DistributionCurveSvg
                 userPercentile={stats.income.areaPercentile}
                 skewed
-                accentColor="#173324"
+                accentColor="#133424"
                 fillTint="#C8E89A"
                 youLabel={`${t.youMarker} (${t.topPrefix} ${formatTopPct(stats.income.areaTopPct)})`}
                 medianLabel={t.medianMarker}
               />
             </div>
 
-            {/* Area comparison row */}
             <div className="grid grid-cols-3 gap-3">
               {[
                 { label: t.incomeModal.nationalRank, top: stats.income.nationalTopPct },
@@ -86,14 +103,13 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                   <div className="text-[12px] text-[#62625A] truncate">
                     {item.label}
                   </div>
-                  <div className="text-[20px] font-bold text-[#173324] mt-1 tabular-nums">
+                  <div className="text-[18px] sm:text-[20px] font-bold text-[#133424] mt-1 leading-snug tabular-nums">
                     {t.topPrefix} {formatTopPct(item.top)}
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* 2026 Cambodian Wage Benchmarks */}
             <div className="flex flex-col gap-2">
               <h4 className="text-[13px] font-semibold text-[#232320]">
                 {t.incomeModal.benchmarksTitle}
@@ -132,24 +148,15 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {t.sourceNames.income} (
+              {t.sourceLabel}៖ {t.sourceNames.income} (
               {statsData.meta.sources.income.year})
             </p>
-          </div>
+          </>
         );
 
       case 'height':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.heightModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.heightModal.subtitle}
-              </p>
-            </div>
-
+          <>
             <div className="rounded-[16px] bg-[#F5F3FF] p-4 border border-[#E5E0FF]">
               <DistributionCurveSvg
                 userPercentile={stats.height.localPercentile}
@@ -161,22 +168,23 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-[13px]">
-              <div className="rounded-[14px] bg-[#F7F7F4] p-3.5 border border-[#EAEAE3]">
+              <div className="rounded-[14px] bg-[#F7F7F4] p-4 border border-[#EAEAE3]">
                 <div className="text-[#62625A]">{t.heightModal.tallerThanCambodia}</div>
-                <div className="text-[22px] font-bold text-[#221A4E] mt-1 tabular-nums">
+                <div className="text-[22px] font-bold text-[#221A4E] mt-1 leading-snug tabular-nums">
                   {stats.height.localPercentile.toFixed(1)}%
                 </div>
                 <div className="text-[12px] text-[#6E6E66] mt-0.5 tabular-nums">
-                  {t.heightModal.cambodiaAvg}: {stats.height.localMeanCm} {t.heightUnitCm}
+                  {t.heightModal.cambodiaAvg}៖ {stats.height.localMeanCm}{' '}
+                  {t.heightUnitCm}
                 </div>
               </div>
-              <div className="rounded-[14px] bg-[#F7F7F4] p-3.5 border border-[#EAEAE3]">
+              <div className="rounded-[14px] bg-[#F7F7F4] p-4 border border-[#EAEAE3]">
                 <div className="text-[#62625A]">{t.heightModal.tallerThanWorld}</div>
-                <div className="text-[22px] font-bold text-[#221A4E] mt-1 tabular-nums">
+                <div className="text-[22px] font-bold text-[#221A4E] mt-1 leading-snug tabular-nums">
                   {stats.height.worldPercentile.toFixed(1)}%
                 </div>
                 <div className="text-[12px] text-[#6E6E66] mt-0.5 tabular-nums">
-                  {t.heightModal.worldAvg}:{' '}
+                  {t.heightModal.worldAvg}៖{' '}
                   {statsData.anthropometrics.heightCm.worldwide[profile.sex].mean}{' '}
                   {t.heightUnitCm}
                 </div>
@@ -184,23 +192,14 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {t.sourceNames.health} · {t.sourceNames.global}
+              {t.sourceLabel}៖ {t.sourceNames.health} · {t.sourceNames.global}
             </p>
-          </div>
+          </>
         );
 
       case 'weight':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.weightModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.weightModal.subtitle}
-              </p>
-            </div>
-
+          <>
             <div className="rounded-[16px] bg-[#EFF8FC] p-4 border border-[#D4EBF7]">
               <DistributionCurveSvg
                 userPercentile={stats.bmi.localPercentile}
@@ -211,7 +210,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2.5">
               <h4 className="text-[13px] font-semibold text-[#232320]">
                 {t.weightModal.cdhsBreakdownTitle}
               </h4>
@@ -243,31 +242,22 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             <p className="text-[12px] text-[#64645C] leading-relaxed">
               {t.weightModal.disclaimer}
             </p>
-          </div>
+          </>
         );
 
       case 'relationships':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.relationshipsModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.relationshipsModal.subtitle}
-              </p>
-            </div>
-
+          <>
             <div className="rounded-[16px] bg-[#FEF4EA] border border-[#F5D8BC] p-4 flex items-center justify-between gap-4">
               <span className="text-[13px] font-medium text-[#5A301B]">
                 {t.relationshipsModal.medianFirstMarriage} ({t.areaShort[profile.area]})
               </span>
-              <span className="text-[22px] font-bold text-[#431F0D] tabular-nums">
+              <span className="text-[20px] font-bold text-[#431F0D] tabular-nums whitespace-nowrap">
                 {stats.relationships.medianFirstMarriageAge} {t.years}
               </span>
             </div>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-3">
               <h4 className="text-[13px] font-semibold text-[#232320]">
                 {t.relationshipsModal.childrenTitle} ({stats.ageBucket})
               </h4>
@@ -278,7 +268,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                   ['three_plus', stats.relationships.childrenBreakdown.three_plus],
                 ] as const
               ).map(([key, pct]) => (
-                <div key={key} className="flex flex-col gap-1">
+                <div key={key} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between text-[13px]">
                     <span
                       className={
@@ -302,25 +292,16 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {t.sourceNames.demographics} (
+              {t.sourceLabel}៖ {t.sourceNames.demographics} (
               {statsData.meta.sources.demographics.year})
             </p>
-          </div>
+          </>
         );
 
       case 'education':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.educationModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.educationModal.subtitle}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3">
+          <>
+            <div className="flex flex-col gap-3.5">
               {(
                 [
                   ['primary_or_less', stats.education.breakdown.primary_or_less],
@@ -356,29 +337,20 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </p>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {t.sourceNames.health}
+              {t.sourceLabel}៖ {t.sourceNames.health}
             </p>
-          </div>
+          </>
         );
 
       case 'assets':
         return (
-          <div className="flex flex-col gap-5">
-            <div>
-              <h3 className="text-[20px] font-bold text-[#181816]">
-                {t.assetsModal.title}
-              </h3>
-              <p className="text-[13px] text-[#606058] mt-1">
-                {t.assetsModal.subtitle} ({t.areaShort[profile.area]})
-              </p>
-            </div>
-
+          <>
             <div className="flex flex-col gap-3">
               {ASSET_KEYS.map((key) => {
                 const pct = stats.assets.areaRates[key];
                 const hasIt = profile.assets.includes(key);
                 return (
-                  <div key={key} className="flex flex-col gap-1">
+                  <div key={key} className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between text-[13px]">
                       <span
                         className={
@@ -406,36 +378,43 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             </div>
 
             <p className="text-[12px] text-[#75756D]">
-              {t.sourceLabel}: {t.sourceNames.health} · {formatUsd(stats.monthlyUsd)}/
-              {t.monthUnit}
+              {t.sourceLabel}៖ {t.sourceNames.health}
             </p>
-          </div>
+          </>
         );
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-[540px] max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-xl"
+        className="w-full max-w-[540px] max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-end -mt-1 -mr-1 mb-1">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-[20px] font-bold text-[#181816] leading-snug">
+              {title}
+            </h3>
+            <p className="text-[13px] text-[#606058] mt-1 leading-relaxed">
+              {subtitle}
+            </p>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="p-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] transition-colors cursor-pointer"
+            className="p-2 -mt-1 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-        {renderContent()}
+        {renderBody()}
       </div>
     </div>
   );
