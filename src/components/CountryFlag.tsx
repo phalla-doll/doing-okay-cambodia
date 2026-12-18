@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export type CountryCode = 'kh' | 'vn' | 'th' | 'my' | 'sg';
+export type CountryCode = 'kh' | 'vn' | 'my' | 'jp' | 'sg';
 
 export function getFlagSvgUrl(code: string): string {
   return `https://flagcdn.com/${code.toLowerCase()}.svg`;

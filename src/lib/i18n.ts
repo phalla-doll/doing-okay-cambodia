@@ -203,7 +203,7 @@ export interface Translations {
 export const km: Translations = {
   brand: 'តើអ្នកធ្វើល្អបានកម្រិតណា?',
   navOverview: 'ទូទៅ',
-  navRegional: 'អាស៊ាន',
+  navRegional: 'អាស៊ី',
   navSources: 'ប្រភព',
   navShareCta: 'ចែករំលែក',
 
@@ -380,12 +380,12 @@ export const km: Translations = {
   assetsNoneSub: 'ជ្រើសរើសរបស់ប្រើប្រាស់ខាងឆ្វេង ដើម្បីប្រៀបធៀប។',
   assetsFootnote: 'ទិន្នន័យគ្រួសារកម្ពុជា ២០២១–២២',
 
-  regionalTitle: 'បើរកបានប៉ុណ្ណេះនៅប្រទេសជិតខាង?',
-  regionalSubtitle: 'ប្រៀបធៀបចំណូលអ្នកតាមតម្លៃជីវភាពក្នុងតំបន់អាស៊ាន។',
+  regionalTitle: 'បើរកបានប៉ុណ្ណេះនៅប្រទេសក្នុងតំបន់?',
+  regionalSubtitle: 'ប្រៀបធៀបចំណូលអ្នកតាមតម្លៃជីវភាពក្នុងតំបន់អាស៊ី។',
   regionalCountryNames: {
     vietnam: 'វៀតណាម',
-    thailand: 'ថៃ',
     malaysia: 'ម៉ាឡេស៊ី',
+    japan: 'ជប៉ុន',
     singapore: 'សិង្ហបុរី',
   },
   regionalEquivLabel: 'ស្មើនឹង',
