@@ -166,7 +166,9 @@ export default function App() {
               >
                 {t.viewSourceCode}
               </a>
-              <span aria-hidden="true">·</span>
+            </div>
+
+            <div className="flex items-center gap-x-1.5 text-[13px] text-[#55554E]">
               <span className="whitespace-nowrap">
                 {t.madeBy}{' '}
                 <a
@@ -178,23 +180,23 @@ export default function App() {
                   Mantha
                 </a>
               </span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => setSourcesOpen((prev) => !prev)}
+                aria-expanded={sourcesOpen}
+                className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1.5 sm:py-0 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span key={sourcesOpen ? 'hide' : 'show'} className="animate-text-swap">
+                  {sourcesOpen ? t.sourcesToggleHide : t.sourcesToggleShow}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-in-out)] ${
+                    sourcesOpen ? 'rotate-180' : 'rotate-0'
+                  }`}
+                />
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setSourcesOpen((prev) => !prev)}
-              aria-expanded={sourcesOpen}
-              className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1.5 sm:py-0 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span key={sourcesOpen ? 'hide' : 'show'} className="animate-text-swap">
-                {sourcesOpen ? t.sourcesToggleHide : t.sourcesToggleShow}
-              </span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-in-out)] ${
-                  sourcesOpen ? 'rotate-180' : 'rotate-0'
-                }`}
-              />
-            </button>
           </div>
 
           <div
