@@ -200,7 +200,7 @@ export interface Translations {
 }
 
 export const km: Translations = {
-  brand: 'អ្នកធ្វើបានល្អហើយ · កម្ពុជា',
+  brand: 'តើអ្នកធ្វើល្អបានកម្រិតណា?',
   navOverview: 'ទូទៅ',
   navRegional: 'អាស៊ាន',
   navSources: 'ប្រភព',
