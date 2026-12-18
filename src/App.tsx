@@ -294,6 +294,34 @@ export default function App() {
                   ))}
                 </div>
 
+                <div className="pt-2 border-t border-[#E6E6DE] flex flex-col gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-[14px] font-bold text-[#181816]">
+                      {t.sourcesHowItWorksTitle}
+                    </h3>
+                    <p className="text-[12px] text-[#66665E]">
+                      {t.sourcesRankNote}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {t.sourcesHowItWorksItems.map((item, idx) => (
+                      <div
+                        key={item.title}
+                        className="motion-stagger-item rounded-[14px] bg-[#FAFAF7] border border-[#E6E6DE] p-3.5 sm:p-4 flex flex-col gap-1.5"
+                        style={{ '--stagger-index': idx + 4 } as CSSProperties}
+                      >
+                        <div className="font-semibold text-[#173324] text-[13px]">
+                          {item.title}
+                        </div>
+                        <p className="text-[12.5px] text-[#55554E] leading-relaxed">
+                          {item.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 <p className="text-[12px] text-[#66665E] leading-relaxed max-w-4xl">
                   {t.sourcesCaveat}
                 </p>
