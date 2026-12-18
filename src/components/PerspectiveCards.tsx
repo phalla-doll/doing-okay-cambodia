@@ -185,10 +185,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           <button
             type="button"
             onClick={() => onOpenDetails('income')}
-            className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-white/90 hover:text-[#D8F871] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-0.5 text-[13px] font-semibold text-white/90 hover:text-[#D8F871] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{t.details}</span>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 motion-hover-nudge" />
           </button>
         </div>
       </section>
@@ -243,10 +243,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             <button
               type="button"
               onClick={() => onOpenDetails('height')}
-              className="inline-flex items-center gap-0.5 font-semibold text-[#221A4E] hover:text-[#523FA8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-0.5 font-semibold text-[#221A4E] hover:text-[#523FA8] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t.details}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 motion-hover-nudge" />
             </button>
           </div>
         </section>
@@ -299,10 +299,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             <button
               type="button"
               onClick={() => onOpenDetails('weight')}
-              className="inline-flex items-center gap-0.5 font-semibold text-[#173549] hover:text-[#275B7A] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-0.5 font-semibold text-[#173549] hover:text-[#275B7A] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t.details}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 motion-hover-nudge" />
             </button>
           </div>
         </section>
@@ -351,7 +351,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               return (
                 <div
                   key={statusKey}
-                  className={`flex items-center justify-between gap-3 ${
+                  className={`flex items-center justify-between gap-3 transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] ${
                     isSelected
                       ? 'font-bold text-[#431F0D]'
                       : 'text-[#75452B]'
@@ -359,7 +359,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
                 >
                   <span className="inline-flex items-center gap-2">
                     <Heart
-                      className="w-3.5 h-3.5 shrink-0"
+                      key={isSelected ? `${statusKey}-active` : `${statusKey}-idle`}
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isSelected ? 'animate-check-pop' : ''
+                      }`}
                       fill={isSelected ? '#C85729' : 'none'}
                       stroke={isSelected ? '#C85729' : '#A77456'}
                     />
@@ -392,10 +395,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
           <button
             type="button"
             onClick={() => onOpenDetails('relationships')}
-            className="inline-flex items-center gap-0.5 font-semibold text-[#431F0D] hover:text-[#C85729] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-0.5 font-semibold text-[#431F0D] hover:text-[#C85729] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{t.details}</span>
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 motion-hover-nudge" />
           </button>
         </div>
       </section>
@@ -443,10 +446,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             <button
               type="button"
               onClick={() => onOpenDetails('education')}
-              className="inline-flex items-center gap-0.5 font-semibold text-[#173B23] hover:text-[#276B3F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-0.5 font-semibold text-[#173B23] hover:text-[#276B3F] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t.details}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 motion-hover-nudge" />
             </button>
           </div>
         </section>
@@ -494,10 +497,10 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
             <button
               type="button"
               onClick={() => onOpenDetails('assets')}
-              className="inline-flex items-center gap-0.5 font-semibold text-[#3B2D14] hover:text-[#8C6523] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="group inline-flex items-center gap-0.5 font-semibold text-[#3B2D14] hover:text-[#8C6523] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t.details}</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 motion-hover-nudge" />
             </button>
           </div>
         </section>
@@ -532,9 +535,9 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
 
               <div className="h-1.5 w-full rounded-full bg-[#E3E4DC] overflow-hidden">
                 <div
-                  className="h-full bg-[#245C3C] transition-[width] duration-200"
+                  className="h-full w-full bg-[#245C3C] motion-bar-fill"
                   style={{
-                    width: `${Math.min(100, Math.max(4, peer.percentile))}%`,
+                    transform: `scaleX(${Math.min(1, Math.max(0.04, peer.percentile / 100))})`,
                   }}
                 />
               </div>

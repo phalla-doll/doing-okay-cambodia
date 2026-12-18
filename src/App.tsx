@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, ExternalLink, Lock } from 'lucide-react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { ChevronDown, ExternalLink, Lock } from 'lucide-react';
 import {
   type UserProfile,
   computePerspective,
@@ -140,7 +140,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              className="px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
+              className="px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
             >
               {t.navShareCta}
             </button>
@@ -186,53 +186,65 @@ export default function App() {
               type="button"
               onClick={() => setSourcesOpen((prev) => !prev)}
               aria-expanded={sourcesOpen}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#173324] hover:text-[#2A5C40] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>
+              <span key={sourcesOpen ? 'hide' : 'show'} className="animate-text-swap">
                 {sourcesOpen ? t.sourcesToggleHide : t.sourcesToggleShow}
               </span>
-              {sourcesOpen ? (
-                <ChevronUp className="w-4 h-4" />
-              ) : (
-                <ChevronDown className="w-4 h-4" />
-              )}
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-in-out)] ${
+                  sourcesOpen ? 'rotate-180' : 'rotate-0'
+                }`}
+              />
             </button>
           </div>
 
-          {sourcesOpen && (
-            <div className="pt-4 border-t border-[#E2E2DA] flex flex-col gap-4 text-[13px] text-[#4E4E47]">
-              <div className="flex flex-col gap-1">
-                <h2 className="text-[15px] font-bold text-[#181816]">
-                  {t.sourcesTitle}
-                </h2>
-                <p className="text-[#5E5E56] max-w-3xl">{t.sourcesIntro}</p>
-              </div>
+          <div
+            className="motion-accordion"
+            data-open={sourcesOpen}
+            aria-hidden={!sourcesOpen}
+          >
+            <div className="motion-accordion-inner">
+              <div className="pt-4 border-t border-[#E2E2DA] flex flex-col gap-4 text-[13px] text-[#4E4E47]">
+                <div className="flex flex-col gap-1">
+                  <h2 className="text-[15px] font-bold text-[#181816]">
+                    {t.sourcesTitle}
+                  </h2>
+                  <p className="text-[#5E5E56] max-w-3xl">{t.sourcesIntro}</p>
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                {Object.entries(statsData.meta.sources).map(([key, src]) => (
-                  <a
-                    key={key}
-                    href={src.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group rounded-[14px] bg-white border border-[#E4E4DC] hover:border-[#173324]/40 p-4 flex flex-col justify-between gap-2 transition-colors"
-                  >
-                    <div className="font-semibold text-[#181816] group-hover:text-[#173324] leading-snug">
-                      {t.sourceNames[key] || src.name}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {Object.entries(statsData.meta.sources).map(([key, src], idx) => (
+                    <div
+                      key={key}
+                      className="motion-stagger-item h-full"
+                      style={{ '--stagger-index': idx } as CSSProperties}
+                    >
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        tabIndex={sourcesOpen ? 0 : -1}
+                        className="group h-full rounded-[14px] bg-white border border-[#E4E4DC] hover:border-[#173324]/40 p-4 flex flex-col justify-between gap-2 motion-hover-lift"
+                      >
+                        <div className="font-semibold text-[#181816] group-hover:text-[#173324] transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] leading-snug">
+                          {t.sourceNames[key] || src.name}
+                        </div>
+                        <div className="flex items-center justify-between text-[12px] text-[#707068]">
+                          <span className="tabular-nums">{src.year}</span>
+                          <ExternalLink className="w-3.5 h-3.5 motion-hover-nudge" />
+                        </div>
+                      </a>
                     </div>
-                    <div className="flex items-center justify-between text-[12px] text-[#707068]">
-                      <span className="tabular-nums">{src.year}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </div>
-                  </a>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              <p className="text-[12px] text-[#66665E] leading-relaxed max-w-4xl">
-                {t.sourcesCaveat}
-              </p>
+                <p className="text-[12px] text-[#66665E] leading-relaxed max-w-4xl">
+                  {t.sourcesCaveat}
+                </p>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </footer>
 

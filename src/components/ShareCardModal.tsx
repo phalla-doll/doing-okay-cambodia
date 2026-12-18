@@ -8,6 +8,7 @@ import {
   formatUsd,
 } from '../lib/stats';
 import { km as t } from '../lib/i18n';
+import { useModalTransition } from '../lib/useModalTransition';
 import { getFlagPngUrl } from './CountryFlag';
 
 interface ShareCardModalProps {
@@ -287,6 +288,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
   const [copyFeedback, setCopyFeedback] = useState<'idle' | 'copied' | 'error'>('idle');
   const [shareFeedback, setShareFeedback] = useState<'idle' | 'copied' | 'shared'>('idle');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { mounted, backdropState, modalState } = useModalTransition(open);
 
   useEffect(() => {
     if (!open) return;
@@ -761,9 +763,9 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [open, activeSections, showAnswers, profile, stats]);
+  }, [open, mounted, activeSections, showAnswers, profile, stats]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   const handleDownload = () => {
     const canvas = canvasRef.current;
@@ -899,13 +901,15 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4"
+      data-state={backdropState}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4 motion-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-[820px] max-h-[92vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5"
+        data-state={modalState}
+        className="w-full max-w-[820px] max-h-[92vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5 motion-modal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -917,7 +921,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="p-2 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] transition-colors cursor-pointer"
+            className="p-2 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -956,13 +960,15 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                         className="flex items-center gap-3 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
                       >
                         <span
-                          className={`w-[20px] h-[20px] rounded-[5px] flex items-center justify-center transition-colors shrink-0 ${
+                          className={`w-[20px] h-[20px] rounded-[5px] flex items-center justify-center motion-control shrink-0 ${
                             checked
                               ? 'bg-[#133424] text-white'
                               : 'bg-white border-[1.5px] border-[#C5C5BC] group-hover:border-[#133424]'
                           }`}
                         >
-                          {checked && <Check className="w-3.5 h-3.5 stroke-[2.8]" />}
+                          {checked && (
+                            <Check className="w-3.5 h-3.5 stroke-[2.8] animate-check-pop" />
+                          )}
                         </span>
                         <span className="text-[15px] font-medium text-[#181816]">
                           {label}
@@ -984,13 +990,15 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                 className="flex items-start gap-3 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] rounded-md"
               >
                 <span
-                  className={`mt-0.5 w-[20px] h-[20px] rounded-[5px] flex items-center justify-center transition-colors shrink-0 ${
+                  className={`mt-0.5 w-[20px] h-[20px] rounded-[5px] flex items-center justify-center motion-control shrink-0 ${
                     showAnswers
                       ? 'bg-[#133424] text-white'
                       : 'bg-white border-[1.5px] border-[#C5C5BC] group-hover:border-[#133424]'
                   }`}
                 >
-                  {showAnswers && <Check className="w-3.5 h-3.5 stroke-[2.8]" />}
+                  {showAnswers && (
+                    <Check className="w-3.5 h-3.5 stroke-[2.8] animate-check-pop" />
+                  )}
                 </span>
                 <span className="flex flex-col gap-1">
                   <span className="text-[15px] font-medium text-[#181816]">
@@ -1009,7 +1017,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span>រក្សាទុករូប</span>
@@ -1018,19 +1026,31 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyImage}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-full bg-[#ECEEE8] hover:bg-[#E1E5DC] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
                 >
                   {copyFeedback === 'copied' ? (
                     <>
-                      <Check className="w-4 h-4 text-[#1E6B3A] shrink-0" />
-                      <span>បានចម្លងរូប</span>
+                      <Check
+                        key="copy-ok-icon"
+                        className="w-4 h-4 text-[#1E6B3A] shrink-0 animate-icon-swap"
+                      />
+                      <span key="copy-ok-text" className="animate-text-swap">
+                        បានចម្លងរូប
+                      </span>
                     </>
                   ) : copyFeedback === 'error' ? (
-                    <span>មិនគាំទ្រ</span>
+                    <span key="copy-err-text" className="animate-text-swap">
+                      មិនគាំទ្រ
+                    </span>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 shrink-0" />
-                      <span>ចម្លងរូប</span>
+                      <Copy
+                        key="copy-idle-icon"
+                        className="w-4 h-4 shrink-0 animate-icon-swap"
+                      />
+                      <span key="copy-idle-text" className="animate-text-swap">
+                        ចម្លងរូប
+                      </span>
                     </>
                   )}
                 </button>
@@ -1039,22 +1059,37 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
               <button
                 type="button"
                 onClick={handleShare}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#133424] hover:bg-[#1E4733] text-white text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
               >
                 {shareFeedback === 'copied' ? (
                   <>
-                    <Check className="w-4 h-4 text-[#D8F871] shrink-0" />
-                    <span>បានចម្លង</span>
+                    <Check
+                      key="share-copied-icon"
+                      className="w-4 h-4 text-[#D8F871] shrink-0 animate-icon-swap"
+                    />
+                    <span key="share-copied-text" className="animate-text-swap">
+                      បានចម្លង
+                    </span>
                   </>
                 ) : shareFeedback === 'shared' ? (
                   <>
-                    <Check className="w-4 h-4 text-[#D8F871] shrink-0" />
-                    <span>បានចែករំលែក</span>
+                    <Check
+                      key="share-done-icon"
+                      className="w-4 h-4 text-[#D8F871] shrink-0 animate-icon-swap"
+                    />
+                    <span key="share-done-text" className="animate-text-swap">
+                      បានចែករំលែក
+                    </span>
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-4 h-4 shrink-0" />
-                    <span>ចែករំលែក</span>
+                    <Share2
+                      key="share-idle-icon"
+                      className="w-4 h-4 shrink-0 animate-icon-swap"
+                    />
+                    <span key="share-idle-text" className="animate-text-swap">
+                      ចែករំលែក
+                    </span>
                   </>
                 )}
               </button>

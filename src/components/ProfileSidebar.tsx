@@ -30,6 +30,7 @@ import {
 } from '../lib/stats';
 import type { Translations } from '../lib/i18n';
 import { CountryFlag } from './CountryFlag';
+import { SlidingSegmentedControl } from './SlidingSegmentedControl';
 
 interface ProfileSidebarProps {
   profile: UserProfile;
@@ -222,9 +223,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] transition-colors cursor-pointer py-1 px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] whitespace-nowrap shrink-0"
+          className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-[#5A5A53] hover:text-[#181816] motion-control cursor-pointer py-1 px-2 -mr-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424] whitespace-nowrap shrink-0"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-bounce-strong)] group-hover:-rotate-45 group-hover:duration-[var(--duration-quick)] group-hover:ease-[var(--ease-smooth-out)]" />
           <span>{t.reset}</span>
         </button>
       </div>
@@ -240,29 +241,19 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             <span>កម្ពុជា</span>
           </span>
         </div>
-        <div
-          className="grid grid-cols-3 gap-1 p-1 bg-[#F1F1EC] rounded-[11px]"
-          role="group"
-          aria-label={t.locationLabel}
-        >
-          {(['national', 'urban', 'rural'] as Area[]).map((areaKey) => {
-            const active = profile.area === areaKey;
-            return (
-              <button
-                key={areaKey}
-                type="button"
-                onClick={() => update('area', areaKey)}
-                className={`h-[34px] px-2 text-[12.5px] font-medium rounded-[8px] transition-all cursor-pointer truncate focus-visible:outline-2 focus-visible:outline-[#133424] ${
-                  active
-                    ? 'bg-white text-[#181816] shadow-xs font-semibold'
-                    : 'text-[#5C5C55] hover:text-[#181816]'
-                }`}
-              >
-                {t.areaShort[areaKey]}
-              </button>
-            );
-          })}
-        </div>
+        <SlidingSegmentedControl<Area>
+          ariaLabel={t.locationLabel}
+          layout="grid-3"
+          value={profile.area}
+          onChange={(areaKey) => update('area', areaKey)}
+          containerClassName="p-1 bg-[#F1F1EC] rounded-[11px]"
+          thumbClassName="rounded-[8px]"
+          buttonClassName="h-[34px] px-2 text-[12.5px] font-medium rounded-[8px] truncate"
+          options={(['national', 'urban', 'rural'] as Area[]).map((areaKey) => ({
+            value: areaKey,
+            label: t.areaShort[areaKey],
+          }))}
+        />
       </div>
 
       {/* Age & Sex */}
@@ -322,22 +313,14 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.grossIncome}
           </label>
-          <div className="inline-flex items-center p-0.5 bg-[#F2F2EE] rounded-[8px]">
-            {(['monthly', 'yearly'] as IncomePeriod[]).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => handlePeriodChange(p)}
-                className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                  profile.period === p
-                    ? 'bg-white text-[#181816] shadow-xs'
-                    : 'text-[#62625B] hover:text-[#181816]'
-                }`}
-              >
-                {p === 'monthly' ? t.monthly : t.yearly}
-              </button>
-            ))}
-          </div>
+          <SlidingSegmentedControl<IncomePeriod>
+            value={profile.period}
+            onChange={handlePeriodChange}
+            options={[
+              { value: 'monthly', label: t.monthly },
+              { value: 'yearly', label: t.yearly },
+            ]}
+          />
         </div>
 
         {/* Income input + Currency dropdown */}
@@ -394,7 +377,10 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
 
         {/* Cambodia 1.5M KHR Tax on Salary quiet line */}
         {profile.incomeScope === 'individual' && monthlyUsd > 0 && (
-          <p className="text-[12px] text-[#576B5E] leading-snug">
+          <p
+            key={aboveTaxExempt ? 'tax-above' : 'tax-below'}
+            className="text-[12px] text-[#576B5E] leading-snug animate-text-swap"
+          >
             {aboveTaxExempt ? t.taxExemptAbove : t.taxExemptBelow}
           </p>
         )}
@@ -409,34 +395,21 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.height}
           </label>
-          <div className="inline-flex items-center p-0.5 bg-[#F2F2EE] rounded-[8px]">
-            <button
-              type="button"
-              onClick={() => setHeightUnit('ft')}
-              className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                heightUnit === 'ft'
-                  ? 'bg-white text-[#181816] shadow-xs'
-                  : 'text-[#62625B] hover:text-[#181816]'
-              }`}
-            >
-              {t.heightUnitFtIn}
-            </button>
-            <button
-              type="button"
-              onClick={() => setHeightUnit('cm')}
-              className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                heightUnit === 'cm'
-                  ? 'bg-white text-[#181816] shadow-xs'
-                  : 'text-[#62625B] hover:text-[#181816]'
-              }`}
-            >
-              {t.heightUnitCm}
-            </button>
-          </div>
+          <SlidingSegmentedControl<'ft' | 'cm'>
+            value={heightUnit}
+            onChange={setHeightUnit}
+            options={[
+              { value: 'ft', label: t.heightUnitFtIn },
+              { value: 'cm', label: t.heightUnitCm },
+            ]}
+          />
         </div>
 
         {heightUnit === 'cm' ? (
-          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
+          <div
+            key="height-cm"
+            className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] animate-text-swap"
+          >
             <NumericField
               id="height-input"
               value={profile.heightCm}
@@ -451,8 +424,8 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             </span>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white">
+          <div key="height-ft" className="grid grid-cols-2 gap-2.5 animate-text-swap">
+            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
               <NumericField
                 ariaLabel={t.unitFt}
                 value={feet}
@@ -465,7 +438,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 {t.unitFt}
               </span>
             </div>
-            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white">
+            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
               <NumericField
                 ariaLabel={t.unitIn}
                 value={inches}
@@ -491,33 +464,18 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           >
             {t.weight}
           </label>
-          <div className="inline-flex items-center p-0.5 bg-[#F1F1EC] rounded-[8px]">
-            <button
-              type="button"
-              onClick={() => setWeightUnit('kg')}
-              className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                weightUnit === 'kg'
-                  ? 'bg-white text-[#181816] shadow-xs'
-                  : 'text-[#62625B] hover:text-[#181816]'
-              }`}
-            >
-              {t.weightUnitKg}
-            </button>
-            <button
-              type="button"
-              onClick={() => setWeightUnit('lb')}
-              className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                weightUnit === 'lb'
-                  ? 'bg-white text-[#181816] shadow-xs'
-                  : 'text-[#62625B] hover:text-[#181816]'
-              }`}
-            >
-              {t.weightUnitLb}
-            </button>
-          </div>
+          <SlidingSegmentedControl<'kg' | 'lb'>
+            value={weightUnit}
+            onChange={setWeightUnit}
+            containerClassName="p-0.5 bg-[#F1F1EC] rounded-[8px]"
+            options={[
+              { value: 'kg', label: t.weightUnitKg },
+              { value: 'lb', label: t.weightUnitLb },
+            ]}
+          />
         </div>
 
-        <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors">
+        <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
           <NumericField
             id="weight-input"
             value={weightUnit === 'kg' ? profile.weightKg : weightLb}
@@ -530,7 +488,10 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
             }}
             className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
           />
-          <span className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0">
+          <span
+            key={weightUnit}
+            className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0 animate-text-swap"
+          >
             {weightUnit === 'kg' ? t.weightUnitKg : t.weightUnitLb}
           </span>
         </div>
@@ -547,66 +508,46 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         {/* Marriage */}
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] text-[#4C4C45]">{t.marriage}</span>
-          <div className="inline-flex items-center p-0.5 bg-[#F2F2EE] rounded-[8px]">
-            {(['never', 'before', 'now'] as MarriageStatus[]).map((status) => (
-              <button
-                key={status}
-                type="button"
-                onClick={() => update('marriage', status)}
-                className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                  profile.marriage === status
-                    ? 'bg-white text-[#181816] shadow-xs'
-                    : 'text-[#62625B] hover:text-[#181816]'
-                }`}
-              >
-                {t.marriageOptions[status]}
-              </button>
-            ))}
-          </div>
+          <SlidingSegmentedControl<MarriageStatus>
+            value={profile.marriage}
+            onChange={(status) => update('marriage', status)}
+            options={(['never', 'before', 'now'] as MarriageStatus[]).map((status) => ({
+              value: status,
+              label: t.marriageOptions[status],
+            }))}
+          />
         </div>
 
         {/* Children */}
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] text-[#4C4C45]">{t.children}</span>
-          <div className="inline-flex items-center p-0.5 bg-[#F2F2EE] rounded-[8px]">
-            {(['none', 'one_two', 'three_plus'] as ChildrenCount[]).map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => update('children', c)}
-                className={`px-2.5 py-1 text-[12px] font-medium rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                  profile.children === c
-                    ? 'bg-white text-[#181816] shadow-xs'
-                    : 'text-[#62625B] hover:text-[#181816]'
-                }`}
-              >
-                {t.childrenOptions[c]}
-              </button>
-            ))}
-          </div>
+          <SlidingSegmentedControl<ChildrenCount>
+            value={profile.children}
+            onChange={(c) => update('children', c)}
+            options={(['none', 'one_two', 'three_plus'] as ChildrenCount[]).map((c) => ({
+              value: c,
+              label: t.childrenOptions[c],
+            }))}
+          />
         </div>
 
         {/* Education */}
         <div className="flex flex-col gap-1.5 pt-0.5">
           <span className="text-[13px] text-[#4C4C45]">{t.education}</span>
-          <div className="grid grid-cols-3 gap-1 p-0.5 bg-[#F2F2EE] rounded-[9px]">
-            {(['primary_or_less', 'secondary', 'bachelor_plus'] as EducationLevel[]).map(
-              (lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => update('education', lvl)}
-                  className={`px-2 py-1.5 text-[12px] font-medium rounded-[7px] transition-all cursor-pointer truncate ${
-                    profile.education === lvl
-                      ? 'bg-white text-[#181816] shadow-xs'
-                      : 'text-[#62625B] hover:text-[#181816]'
-                  }`}
-                >
-                  {t.educationOptions[lvl]}
-                </button>
-              )
-            )}
-          </div>
+          <SlidingSegmentedControl<EducationLevel>
+            layout="grid-3"
+            value={profile.education}
+            onChange={(lvl) => update('education', lvl)}
+            containerClassName="p-0.5 bg-[#F2F2EE] rounded-[9px]"
+            thumbClassName="rounded-[7px]"
+            buttonClassName="px-2 py-1.5 text-[12px] font-medium rounded-[7px] truncate"
+            options={(
+              ['primary_or_less', 'secondary', 'bachelor_plus'] as EducationLevel[]
+            ).map((lvl) => ({
+              value: lvl,
+              label: t.educationOptions[lvl],
+            }))}
+          />
         </div>
       </div>
 
@@ -624,13 +565,13 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                 type="button"
                 onClick={() => toggleAsset(key)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-[12px] font-medium transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-[12px] font-medium motion-control cursor-pointer border whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#173324] text-[#E6FA9C] border-[#173324]'
                     : 'bg-[#F6F6F2] text-[#4A4A43] border-[#E4E4DC] hover:border-[#C7C7BD]'
                 }`}
               >
-                {active && <Check className="w-3 h-3 shrink-0" />}
+                {active && <Check className="w-3 h-3 shrink-0 animate-check-pop" />}
                 <span>{t.assetsOptions[key]}</span>
               </button>
             );
@@ -643,14 +584,17 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <button
           type="button"
           onClick={onRandomProfile}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[12px] bg-[#E3F3C8] hover:bg-[#D5ECB0] active:scale-[0.99] text-[#173324] text-[14px] font-semibold transition-all cursor-pointer whitespace-nowrap"
+          className="group w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[12px] bg-[#E3F3C8] hover:bg-[#D5ECB0] text-[#173324] text-[14px] font-semibold motion-control cursor-pointer whitespace-nowrap"
         >
-          <Shuffle className="w-4 h-4 shrink-0" />
+          <Shuffle className="w-4 h-4 shrink-0 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-bounce-strong)] group-hover:scale-110 group-hover:duration-[var(--duration-quick)] group-hover:ease-[var(--ease-smooth-out)]" />
           <span className="truncate">{t.tryRandom}</span>
         </button>
 
         {activePresetLabel && (
-          <p className="text-center text-[12px] text-[#5E6E58] font-medium">
+          <p
+            key={activePresetLabel}
+            className="text-center text-[12px] text-[#5E6E58] font-medium animate-text-swap"
+          >
             {activePresetLabel}
           </p>
         )}
@@ -658,7 +602,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         <button
           type="button"
           onClick={onOpenShare}
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[12px] bg-[#F5F5F1] hover:bg-[#ECECE6] text-[#1C1C19] border border-[#E2E2DA] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[12px] bg-[#F5F5F1] hover:bg-[#ECECE6] text-[#1C1C19] border border-[#E2E2DA] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap"
         >
           <Share2 className="w-4 h-4 shrink-0" />
           <span>{t.shareCardBtn}</span>

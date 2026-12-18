@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   type AssetKey,
@@ -9,6 +9,7 @@ import {
   statsData,
 } from '../lib/stats';
 import type { Translations } from '../lib/i18n';
+import { useModalTransition } from '../lib/useModalTransition';
 import type { DetailModalTopic } from './PerspectiveCards';
 import { DistributionCurveSvg } from './VisualBars';
 
@@ -35,6 +36,13 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
   stats,
   t,
 }) => {
+  const [renderedTopic, setRenderedTopic] = useState<DetailModalTopic | null>(topic);
+  const { mounted, backdropState, modalState } = useModalTransition(Boolean(topic));
+
+  useEffect(() => {
+    if (topic) setRenderedTopic(topic);
+  }, [topic]);
+
   useEffect(() => {
     if (!topic) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -44,10 +52,12 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [topic, onClose]);
 
-  if (!topic) return null;
+  if (!mounted || !renderedTopic) return null;
+
+  const activeTopic = topic ?? renderedTopic;
 
   const getHeader = () => {
-    switch (topic) {
+    switch (activeTopic) {
       case 'income':
         return { title: t.incomeModal.title, subtitle: t.incomeModal.subtitle };
       case 'height':
@@ -75,7 +85,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
   const { title, subtitle } = getHeader();
 
   const renderBody = () => {
-    switch (topic) {
+    switch (activeTopic) {
       case 'income':
         return (
           <>
@@ -283,8 +293,8 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                   </div>
                   <div className="h-2 rounded-full bg-[#EFECE6] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#C85729]"
-                      style={{ width: `${pct}%` }}
+                      className="h-full w-full rounded-full bg-[#C85729] motion-bar-fill"
+                      style={{ transform: `scaleX(${Math.max(0, Math.min(1, pct / 100))})` }}
                     />
                   </div>
                 </div>
@@ -324,8 +334,8 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                   </div>
                   <div className="h-2.5 rounded-full bg-[#E9EFEA] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#276B3F]"
-                      style={{ width: `${pct}%` }}
+                      className="h-full w-full rounded-full bg-[#276B3F] motion-bar-fill"
+                      style={{ transform: `scaleX(${Math.max(0, Math.min(1, pct / 100))})` }}
                     />
                   </div>
                 </div>
@@ -366,10 +376,10 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                     </div>
                     <div className="h-2 rounded-full bg-[#EFEBE0] overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`h-full w-full rounded-full motion-bar-fill ${
                           hasIt ? 'bg-[#8C6523]' : 'bg-[#CFC5B0]'
                         }`}
-                        style={{ width: `${pct}%` }}
+                        style={{ transform: `scaleX(${Math.max(0, Math.min(1, pct / 100))})` }}
                       />
                     </div>
                   </div>
@@ -387,13 +397,15 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4"
+      data-state={backdropState}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[3px] p-4 motion-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-[540px] max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5"
+        data-state={modalState}
+        className="w-full max-w-[540px] max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-[#E5E5DF] p-6 sm:p-7 shadow-2xl flex flex-col gap-5 motion-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -409,7 +421,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="p-2 -mt-1 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] transition-colors cursor-pointer shrink-0"
+            className="p-2 -mt-1 -mr-2 rounded-full text-[#5E5E56] hover:text-[#181816] hover:bg-[#F2F2EE] motion-control cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>

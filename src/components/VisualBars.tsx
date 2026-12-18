@@ -30,26 +30,26 @@ export const MoneyBillsBar: React.FC<BarProps> = ({
             className="relative h-[22px] rounded-[4px] overflow-hidden bg-[#2C4B39] border border-[#3E634D]/60"
           >
             <div
-              className="absolute inset-y-0 left-0 bg-[#D7F871] transition-[width] duration-200 ease-out"
-              style={{ width: `${pct}%` }}
+              className="absolute inset-0 bg-[#D7F871] motion-bar-fill"
+              style={{ transform: `scaleX(${unitFill})` }}
             />
             <div className="relative z-10 flex items-center justify-center h-full text-[11px] font-bold leading-none select-none">
               <span
-                className={
+                className={`transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] ${
                   pct > 50 ? 'text-[#173324]' : 'text-[#89A896]'
-                }
+                }`}
               >
                 {currencySymbol}
               </span>
             </div>
             {/* Corner dots mimicking banknote print */}
             <span
-              className={`absolute left-[3px] top-1/2 -translate-y-1/2 w-[2px] h-[2px] rounded-full ${
+              className={`absolute left-[3px] top-1/2 -translate-y-1/2 w-[2px] h-[2px] rounded-full transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] ${
                 pct > 20 ? 'bg-[#173324]/60' : 'bg-[#89A896]/40'
               }`}
             />
             <span
-              className={`absolute right-[3px] top-1/2 -translate-y-1/2 w-[2px] h-[2px] rounded-full ${
+              className={`absolute right-[3px] top-1/2 -translate-y-1/2 w-[2px] h-[2px] rounded-full transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] ${
                 pct > 85 ? 'bg-[#173324]/60' : 'bg-[#89A896]/40'
               }`}
             />
@@ -73,8 +73,8 @@ export const RulerBar: React.FC<{ percent: number }> = ({ percent }) => {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-y-0 left-0 bg-[#523FA8] transition-[width] duration-200 ease-out rounded-l-[7px]"
-        style={{ width: `${clamped}%` }}
+        className="absolute inset-0 bg-[#523FA8] motion-bar-fill"
+        style={{ transform: `scaleX(${clamped / 100})` }}
       />
       <svg
         viewBox="0 0 360 28"
@@ -149,7 +149,17 @@ export const BarbellBar: React.FC<{ percent: number }> = ({ percent }) => {
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x="0" y="0" width={(clamped / 100) * 280} height="40" />
+          <rect
+            x="0"
+            y="0"
+            width="280"
+            height="40"
+            className="motion-bar-fill"
+            style={{
+              transformOrigin: '0px 0px',
+              transform: `scaleX(${clamped / 100})`,
+            }}
+          />
         </clipPath>
       </defs>
       {/* Background unfilled barbell */}
@@ -186,7 +196,17 @@ export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
           >
             <defs>
               <clipPath id={clipId}>
-                <rect x="0" y="0" width={fill * 24} height="24" />
+                <rect
+                  x="0"
+                  y="0"
+                  width="24"
+                  height="24"
+                  className="motion-bar-fill"
+                  style={{
+                    transformOrigin: '0px 0px',
+                    transform: `scaleX(${fill})`,
+                  }}
+                />
               </clipPath>
             </defs>
             <path d={heartPath} fill="#E7C3A8" />
@@ -224,9 +244,9 @@ export const SegmentedMeter: React.FC<{
             style={{ backgroundColor: trackColor }}
           >
             <div
-              className="h-full transition-[width] duration-200 ease-out"
+              className="h-full w-full motion-bar-fill"
               style={{
-                width: `${Math.round(fill * 100)}%`,
+                transform: `scaleX(${fill})`,
                 backgroundColor: fillColor,
               }}
             />
@@ -319,7 +339,17 @@ export const DistributionCurveSvg: React.FC<{
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x={padX} y={0} width={userX - padX} height={height - padBottom} />
+          <rect
+            x={padX}
+            y={0}
+            width={plotW}
+            height={height - padBottom}
+            className="motion-bar-fill"
+            style={{
+              transformOrigin: `${padX}px 0px`,
+              transform: `scaleX(${userT})`,
+            }}
+          />
         </clipPath>
       </defs>
 
