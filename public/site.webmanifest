@@ -1,0 +1,25 @@
+{
+  "name": "តើអ្នកធ្វើល្អបានកម្រិតណា? — Doing Okay Cambodia",
+  "short_name": "Doing Okay KH",
+  "description": "ប្រៀបធៀបចំណូល កម្ពស់ ទម្ងន់ អាពាហ៍ពិពាហ៍ ការសិក្សា និងទ្រព្យសម្បត្តិរបស់អ្នក ជាមួយទិន្នន័យប្រជាជនកម្ពុជា អាស៊ី និងពិភពលោក។",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F6F3",
+  "theme_color": "#133424",
+  "lang": "km",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

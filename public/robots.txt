@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doingokay.manthaexperiment.fyi/sitemap.xml
