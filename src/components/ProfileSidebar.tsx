@@ -379,7 +379,7 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
 
       {/* Height (cm) & Weight (kg) */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 min-w-0">
           <label
             htmlFor="height-input"
             className="text-[13px] font-semibold text-[#232320]"
@@ -394,15 +394,15 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               max={230}
               allowDecimal
               onValueChange={(v) => update('heightCm', v)}
-              className="w-full text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+              className="w-full min-w-0 text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
-            <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
+            <span className="text-[12px] sm:text-[12.5px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.heightUnitCm}
             </span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5 min-w-0">
           <label
             htmlFor="weight-input"
             className="text-[13px] font-semibold text-[#232320]"
@@ -417,9 +417,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               max={220}
               allowDecimal
               onValueChange={(kg) => update('weightKg', Math.round(kg * 10) / 10)}
-              className="w-full text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+              className="w-full min-w-0 text-[16px] sm:text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
-            <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
+            <span className="text-[12px] sm:text-[12.5px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.weightUnitKg}
             </span>
           </div>
