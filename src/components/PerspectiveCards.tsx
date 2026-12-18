@@ -51,6 +51,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
   t,
 }) => {
   const [globalMode, setGlobalMode] = useState<GlobalIncomeMode>('ppp');
+  const [openMedianTip, setOpenMedianTip] = useState<string | null>(null);
 
   const worldIncomePercentile =
     globalMode === 'ppp'
@@ -556,13 +557,34 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
                 />
               </div>
 
-              <div className="relative z-10 flex flex-col gap-0.5 text-[11.5px] sm:text-[12px] text-[#64645C] tabular-nums">
+              <div className="group/median relative z-10 flex flex-col gap-0.5 text-[11.5px] sm:text-[12px] text-[#64645C] tabular-nums">
                 <span className="truncate">
                   {t.regionalEquivLabel} {formatUsd(peer.equivalentLocalUsd)}/
                   {t.monthUnit}
                 </span>
                 <span className="text-[#7D7D74] truncate">
-                  {t.medianPayOf} {formatUsd(peer.medianUsd)}/{t.monthUnit}
+                  <button
+                    type="button"
+                    aria-describedby={`median-tip-${peer.id}`}
+                    aria-expanded={openMedianTip === peer.id}
+                    onClick={() =>
+                      setOpenMedianTip((cur) => (cur === peer.id ? null : peer.id))
+                    }
+                    onBlur={() => setOpenMedianTip((cur) => (cur === peer.id ? null : cur))}
+                    className="cursor-help underline decoration-dotted decoration-[#A8A89E] underline-offset-[3px] rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#245C3C]/40"
+                  >
+                    {t.regionalMedianLabel}
+                  </button>{' '}
+                  {formatUsd(peer.medianUsd)}/{t.monthUnit}
+                </span>
+                <span
+                  id={`median-tip-${peer.id}`}
+                  role="tooltip"
+                  className={`pointer-events-none absolute left-0 right-0 bottom-full mb-1.5 rounded-[10px] bg-[#181816] px-2.5 py-1.5 text-[11.5px] leading-[1.5] text-white shadow-lg transition-opacity duration-150 group-has-[button:hover]/median:opacity-100 ${
+                    openMedianTip === peer.id ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  {t.regionalMedianTooltip}
                 </span>
               </div>
             </div>

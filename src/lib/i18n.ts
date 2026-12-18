@@ -64,7 +64,6 @@ export interface Translations {
   priceAdjusted: string;
   nominal: string;
   medianPayPrefix: string;
-  medianPayOf: string;
   forAgeGroup: string;
   details: string;
 
@@ -116,6 +115,8 @@ export interface Translations {
   regionalSubtitle: string;
   regionalCountryNames: Record<string, string>;
   regionalEquivLabel: string;
+  regionalMedianLabel: string;
+  regionalMedianTooltip: string;
 
   close: string;
   youMarker: string;
@@ -308,7 +309,6 @@ export const km: Translations = {
   priceAdjusted: 'គិតតាមតម្លៃជីវភាព',
   nominal: 'គិតជាដុល្លារផ្ទាល់',
   medianPayPrefix: 'នៃចំណូលកណ្តាល',
-  medianPayOf: 'កណ្តាល',
   forAgeGroup: 'អាយុ',
   details: 'មើលលម្អិត',
 
@@ -396,6 +396,8 @@ export const km: Translations = {
     singapore: 'សិង្ហបុរី',
   },
   regionalEquivLabel: 'ស្មើនឹង',
+  regionalMedianLabel: 'កម្រិតកណ្តាល',
+  regionalMedianTooltip: 'ពាក់កណ្តាលរកបានច្រើនជាង ពាក់កណ្តាលរកបានតិចជាង',
 
   close: 'បិទ',
   youMarker: 'អ្នក',
