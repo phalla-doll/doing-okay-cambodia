@@ -27,6 +27,17 @@ export default defineConfig(() => {
           }
         },
       },
+      // Injects Cloudflare Web Analytics only in production builds so local dev
+      // sessions never record test traffic.
+      {
+        name: 'inject-cloudflare-analytics',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          const snippet =
+            `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f5fa1167b2e3492198cb6d224f3f8a82"}'></script><!-- End Cloudflare Web Analytics -->`;
+          return html.replace('</body>', `    ${snippet}\n  </body>`);
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
