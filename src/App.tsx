@@ -146,12 +146,14 @@ export default function App() {
       <header className="w-full border-b border-[#E6E6DF] bg-[#F6F6F3]/95 backdrop-blur-xs">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Single-line brand lockup */}
-          <a
-            href="#overview"
-            className="text-[15.5px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap min-w-0 truncate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
-          >
-            {t.brand}
-          </a>
+          <h1 className="text-[15.5px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap min-w-0 truncate">
+            <a
+              href="#overview"
+              className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
+            >
+              {t.brand}
+            </a>
+          </h1>
 
           {/* Primary action */}
           <div className="flex items-center shrink-0">

@@ -208,9 +208,9 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = React.memo(({
     <aside className="bg-white rounded-[20px] sm:rounded-[24px] border border-[#E7E7E2] p-4 sm:p-6 flex flex-col gap-4 sm:gap-5 h-fit lg:sticky lg:top-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[19px] sm:text-[20px] font-bold text-[#181816] leading-snug">
+        <h2 className="text-[19px] sm:text-[20px] font-bold text-[#181816] leading-snug">
           {t.aboutYou}
-        </h1>
+        </h2>
         <button
           type="button"
           onClick={onReset}
