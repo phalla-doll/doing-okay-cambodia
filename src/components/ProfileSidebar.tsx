@@ -20,12 +20,8 @@ import {
   type UserProfile,
   KHR_PER_USD,
   TAX_EXEMPT_KHR,
-  cmToFeetInches,
-  feetInchesToCm,
   formatKhr,
   formatUsd,
-  kgToLb,
-  lbToKg,
   toMonthlyUsd,
 } from '../lib/stats';
 import type { Translations } from '../lib/i18n';
@@ -161,9 +157,6 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
   activePresetLabel,
   t,
 }) => {
-  const [heightUnit, setHeightUnit] = useState<'cm' | 'ft'>('cm');
-  const [weightUnit, setWeightUnit] = useState<'kg' | 'lb'>('kg');
-
   const update = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) => {
     onChange({ ...profile, [key]: value });
   };
@@ -209,9 +202,6 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
   );
   const monthlyKhr = Math.round(monthlyUsd * KHR_PER_USD);
   const aboveTaxExempt = monthlyKhr >= TAX_EXEMPT_KHR;
-
-  const { feet, inches } = cmToFeetInches(profile.heightCm);
-  const weightLb = kgToLb(profile.weightKg);
 
   return (
     <aside className="bg-white rounded-[24px] border border-[#E7E7E2] p-6 flex flex-col gap-5 h-fit lg:sticky lg:top-6">
@@ -386,30 +376,16 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
         )}
       </div>
 
-      {/* Height */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-2">
+      {/* Height (cm) & Weight (kg) */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="flex flex-col gap-1.5">
           <label
             htmlFor="height-input"
             className="text-[13px] font-semibold text-[#232320]"
           >
             {t.height}
           </label>
-          <SlidingSegmentedControl<'ft' | 'cm'>
-            value={heightUnit}
-            onChange={setHeightUnit}
-            options={[
-              { value: 'ft', label: t.heightUnitFtIn },
-              { value: 'cm', label: t.heightUnitCm },
-            ]}
-          />
-        </div>
-
-        {heightUnit === 'cm' ? (
-          <div
-            key="height-cm"
-            className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] animate-text-swap"
-          >
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
             <NumericField
               id="height-input"
               value={profile.heightCm}
@@ -419,81 +395,33 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               onValueChange={(v) => update('heightCm', v)}
               className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
             />
-            <span className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0">
+            <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
               {t.heightUnitCm}
             </span>
           </div>
-        ) : (
-          <div key="height-ft" className="grid grid-cols-2 gap-2.5 animate-text-swap">
-            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
-              <NumericField
-                ariaLabel={t.unitFt}
-                value={feet}
-                min={3}
-                max={7}
-                onValueChange={(f) => update('heightCm', feetInchesToCm(f, inches))}
-                className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
-              />
-              <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
-                {t.unitFt}
-              </span>
-            </div>
-            <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
-              <NumericField
-                ariaLabel={t.unitIn}
-                value={inches}
-                min={0}
-                max={11}
-                onValueChange={(inc) => update('heightCm', feetInchesToCm(feet, inc))}
-                className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
-              />
-              <span className="text-[13px] text-[#7A7A72] ml-1 whitespace-nowrap shrink-0">
-                {t.unitIn}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+        </div>
 
-      {/* Weight */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col gap-1.5">
           <label
             htmlFor="weight-input"
             className="text-[13px] font-semibold text-[#232320]"
           >
             {t.weight}
           </label>
-          <SlidingSegmentedControl<'kg' | 'lb'>
-            value={weightUnit}
-            onChange={setWeightUnit}
-            containerClassName="p-0.5 bg-[#F1F1EC] rounded-[8px]"
-            options={[
-              { value: 'kg', label: t.weightUnitKg },
-              { value: 'lb', label: t.weightUnitLb },
-            ]}
-          />
-        </div>
-
-        <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
-          <NumericField
-            id="weight-input"
-            value={weightUnit === 'kg' ? profile.weightKg : weightLb}
-            min={weightUnit === 'kg' ? 25 : 55}
-            max={weightUnit === 'kg' ? 220 : 485}
-            allowDecimal
-            onValueChange={(raw) => {
-              const kg = weightUnit === 'kg' ? raw : lbToKg(raw);
-              update('weightKg', Math.round(kg * 10) / 10);
-            }}
-            className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
-          />
-          <span
-            key={weightUnit}
-            className="text-[13px] text-[#7A7A72] ml-2 whitespace-nowrap shrink-0 animate-text-swap"
-          >
-            {weightUnit === 'kg' ? t.weightUnitKg : t.weightUnitLb}
-          </span>
+          <div className="h-[44px] flex items-center border border-[#DCDCD5] focus-within:border-[#133424] rounded-[12px] px-3.5 bg-white transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]">
+            <NumericField
+              id="weight-input"
+              value={profile.weightKg}
+              min={25}
+              max={220}
+              allowDecimal
+              onValueChange={(kg) => update('weightKg', Math.round(kg * 10) / 10)}
+              className="w-full text-[15px] font-medium text-[#181816] bg-transparent outline-none tabular-nums"
+            />
+            <span className="text-[13px] text-[#7A7A72] ml-1.5 whitespace-nowrap shrink-0">
+              {t.weightUnitKg}
+            </span>
+          </div>
         </div>
       </div>
 
