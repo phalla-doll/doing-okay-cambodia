@@ -112,30 +112,7 @@ export default function App() {
             {t.brand}
           </a>
 
-          {/* Zone 2: Clean single-line Khmer nav links */}
-          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#52524B]">
-            <a
-              href="#overview"
-              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              {t.navOverview}
-            </a>
-            <a
-              href="#regional"
-              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              {t.navRegional}
-            </a>
-            <a
-              href="#sources"
-              onClick={() => setSourcesOpen(true)}
-              className="hover:text-[#133424] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              {t.navSources}
-            </a>
-          </nav>
-
-          {/* Zone 3: 1 primary action */}
+          {/* Primary action */}
           <div className="flex items-center shrink-0">
             <button
               type="button"
