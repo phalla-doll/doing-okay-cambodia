@@ -339,12 +339,16 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     );
     const H = headerH + totalCardsH + footerH + 20;
 
+    const SCALE = 3;
     const render = (flagImg?: HTMLImageElement) => {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      canvas.width = W;
-      canvas.height = H;
+      canvas.width = Math.round(W * SCALE);
+      canvas.height = Math.round(H * SCALE);
+      ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
 
       // Soft warm canvas background matching reference
       ctx.fillStyle = '#F6F7F1';
@@ -741,7 +745,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       img.onerror = () => {
         if (!cancelled) render();
       };
-      img.src = getFlagPngUrl('kh', 80);
+      img.src = getFlagPngUrl('kh', 320);
     };
 
     if (document.fonts && document.fonts.ready) {

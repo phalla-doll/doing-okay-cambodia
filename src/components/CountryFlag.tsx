@@ -6,7 +6,7 @@ export function getFlagSvgUrl(code: string): string {
   return `https://flagcdn.com/${code.toLowerCase()}.svg`;
 }
 
-export function getFlagPngUrl(code: string, width: 40 | 80 | 160 = 80): string {
+export function getFlagPngUrl(code: string, width: 40 | 80 | 160 | 320 = 80): string {
   return `https://flagcdn.com/w${width}/${code.toLowerCase()}.png`;
 }
 
