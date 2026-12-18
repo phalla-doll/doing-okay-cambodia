@@ -293,7 +293,7 @@ export const km: Translations = {
   },
   tryRandom: 'សាកមើលគំរូផ្សេងៗ',
   shareCardBtn: 'បង្កើតកាតចែករំលែក',
-  privacyNote: 'ទិន្នន័យរក្សាទុកតែលើម៉ាស៊ីនអ្នកប៉ុណ្ណោះ',
+  privacyNote: 'មិនរក្សាទុកទិន្នន័យរបស់អ្នក',
 
   incomeTitle: 'ចំណូល',
   topPrefix: 'លំដាប់',
