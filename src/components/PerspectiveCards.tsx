@@ -44,7 +44,7 @@ interface PerspectiveCardsProps {
   t: Translations;
 }
 
-export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
+export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
   profile,
   stats,
   onOpenDetails,
@@ -529,6 +529,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 crossOrigin="anonymous"
                 onError={(e) => {
@@ -570,4 +571,4 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
       </section>
     </div>
   );
-};
+});

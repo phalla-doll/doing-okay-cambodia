@@ -35,6 +35,8 @@ export function SlidingSegmentedControl<T extends string>({
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
   const [animate, setAnimate] = useState(false);
 
+  const optionsKey = options.map((opt) => `${opt.value}:${opt.label}`).join('|');
+
   const measure = useCallback(() => {
     const container = containerRef.current;
     const activeBtn = buttonRefs.current[value];
@@ -50,7 +52,7 @@ export function SlidingSegmentedControl<T extends string>({
 
   useLayoutEffect(() => {
     measure();
-  }, [measure, options]);
+  }, [measure, optionsKey]);
 
   useEffect(() => {
     if (thumb && !animate) {
@@ -119,13 +121,21 @@ export function SlidingSegmentedControl<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
-            className={`relative z-10 cursor-pointer transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] focus-visible:outline-2 focus-visible:outline-[#133424] ${buttonClassName} ${
+            className={`relative z-10 inline-grid place-items-center cursor-pointer transition-colors duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] focus-visible:outline-2 focus-visible:outline-[#133424] ${buttonClassName} ${
               active
                 ? 'text-[#181816] font-semibold'
                 : 'text-[#62625B] hover:text-[#181816]'
             }`}
           >
-            {opt.label}
+            <span
+              aria-hidden="true"
+              className="col-start-1 row-start-1 invisible font-semibold pointer-events-none select-none truncate max-w-full"
+            >
+              {opt.label}
+            </span>
+            <span className="col-start-1 row-start-1 truncate max-w-full">
+              {opt.label}
+            </span>
           </button>
         );
       })}

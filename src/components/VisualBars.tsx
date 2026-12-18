@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 interface BarProps {
   /** 0 to 100 percentile fill */
@@ -6,10 +6,21 @@ interface BarProps {
   currencySymbol?: '$' | '៛';
 }
 
+const TEN_SLOTS = Array.from({ length: 10 }, (_, i) => i);
+const RULER_TICKS = Array.from({ length: 36 }, (_, i) => ({
+  i,
+  x: (i + 0.5) * (360 / 36),
+  isMajor: i % 5 === 0,
+  tickH: i % 5 === 0 ? 14 : i % 5 === 2 ? 10 : 7,
+}));
+const KNURLING_X = Array.from({ length: 14 }, (_, i) => 76 + i * 9.5);
+const HEART_PATH =
+  'M12 20.6l-1.45-1.32C5.4 14.66 2 11.58 2 7.8 2 4.72 4.42 2.4 7.5 2.4c1.74 0 3.41.81 4.5 2.09C13.09 3.21 14.76 2.4 16.5 2.4 19.58 2.4 22 4.72 22 7.8c0 3.78-3.4 6.86-8.55 11.49L12 20.6z';
+
 /**
  * 10 crisp banknote icons filled proportionally (inspired by reference Income card).
  */
-export const MoneyBillsBar: React.FC<BarProps> = ({
+export const MoneyBillsBar: React.FC<BarProps> = React.memo(({
   percent,
   currencySymbol = '$',
 }) => {
@@ -21,7 +32,7 @@ export const MoneyBillsBar: React.FC<BarProps> = ({
       className="grid grid-cols-10 gap-1 sm:gap-1.5 w-full max-w-[320px] sm:max-w-[272px]"
       aria-hidden="true"
     >
-      {Array.from({ length: 10 }).map((_, idx) => {
+      {TEN_SLOTS.map((idx) => {
         const unitFill = Math.max(0, Math.min(1, filledUnits - idx));
         const pct = Math.round(unitFill * 100);
         return (
@@ -58,14 +69,13 @@ export const MoneyBillsBar: React.FC<BarProps> = ({
       })}
     </div>
   );
-};
+});
 
 /**
  * Tactile horizontal ruler bar with tick marks filled proportionally (Height card).
  */
-export const RulerBar: React.FC<{ percent: number }> = ({ percent }) => {
+export const RulerBar: React.FC<{ percent: number }> = React.memo(({ percent }) => {
   const clamped = Math.max(4, Math.min(100, percent));
-  const tickCount = 36;
 
   return (
     <div
@@ -81,37 +91,25 @@ export const RulerBar: React.FC<{ percent: number }> = ({ percent }) => {
         preserveAspectRatio="none"
         className="relative z-10 w-full h-full"
       >
-        {Array.from({ length: tickCount }).map((_, i) => {
-          const x = (i + 0.5) * (360 / tickCount);
-          const isMajor = i % 5 === 0;
-          const isMid = i % 5 === 2;
-          const tickH = isMajor ? 14 : isMid ? 10 : 7;
-          return (
-            <line
-              key={i}
-              x1={x}
-              y1={0}
-              x2={x}
-              y2={tickH}
-              stroke="#E5E0FF"
-              strokeWidth={isMajor ? 2 : 1.3}
-              strokeOpacity={0.92}
-            />
-          );
-        })}
+        {RULER_TICKS.map(({ i, x, isMajor, tickH }) => (
+          <line
+            key={i}
+            x1={x}
+            y1={0}
+            x2={x}
+            y2={tickH}
+            stroke="#E5E0FF"
+            strokeWidth={isMajor ? 2 : 1.3}
+            strokeOpacity={0.92}
+          />
+        ))}
       </svg>
     </div>
   );
-};
+});
 
-/**
- * Tactile barbell SVG filled proportionally from left to right (Weight / BMI card).
- */
-export const BarbellBar: React.FC<{ percent: number }> = ({ percent }) => {
-  const clamped = Math.max(6, Math.min(100, percent));
-  const clipId = React.useId();
-
-  const BarbellShapes = ({ fill, stripeColor }: { fill: string; stripeColor: string }) => (
+const BarbellShapes: React.FC<{ fill: string; stripeColor: string }> = React.memo(
+  ({ fill, stripeColor }) => (
     <>
       {/* Left sleeve & plates */}
       <rect x="2" y="15" width="9" height="10" rx="3" fill={fill} />
@@ -121,12 +119,12 @@ export const BarbellBar: React.FC<{ percent: number }> = ({ percent }) => {
       {/* Center bar */}
       <rect x="64" y="14" width="152" height="12" rx="2" fill={fill} />
       {/* Knurling diagonal notches */}
-      {Array.from({ length: 14 }).map((_, i) => (
+      {KNURLING_X.map((x, i) => (
         <line
           key={i}
-          x1={76 + i * 9.5}
+          x1={x}
           y1={24}
-          x2={81 + i * 9.5}
+          x2={x + 5}
           y2={16}
           stroke={stripeColor}
           strokeWidth="1.6"
@@ -139,7 +137,15 @@ export const BarbellBar: React.FC<{ percent: number }> = ({ percent }) => {
       <rect x="255" y="10" width="11" height="20" rx="3.5" fill={fill} />
       <rect x="269" y="15" width="9" height="10" rx="3" fill={fill} />
     </>
-  );
+  )
+);
+
+/**
+ * Tactile barbell SVG filled proportionally from left to right (Weight / BMI card).
+ */
+export const BarbellBar: React.FC<{ percent: number }> = React.memo(({ percent }) => {
+  const clamped = Math.max(6, Math.min(100, percent));
+  const clipId = React.useId();
 
   return (
     <svg
@@ -170,22 +176,19 @@ export const BarbellBar: React.FC<{ percent: number }> = ({ percent }) => {
       </g>
     </svg>
   );
-};
+});
 
 /**
  * 10 warm terracotta heart icons filled proportionally (Relationships card).
  */
-export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
+export const HeartsBar: React.FC<{ percent: number }> = React.memo(({ percent }) => {
   const clamped = Math.max(0, Math.min(100, percent));
   const filledUnits = (clamped / 100) * 10;
   const baseId = React.useId();
 
-  const heartPath =
-    'M12 20.6l-1.45-1.32C5.4 14.66 2 11.58 2 7.8 2 4.72 4.42 2.4 7.5 2.4c1.74 0 3.41.81 4.5 2.09C13.09 3.21 14.76 2.4 16.5 2.4 19.58 2.4 22 4.72 22 7.8c0 3.78-3.4 6.86-8.55 11.49L12 20.6z';
-
   return (
     <div className="grid grid-cols-10 gap-1 sm:gap-1.5 w-full max-w-[280px]" aria-hidden="true">
-      {Array.from({ length: 10 }).map((_, idx) => {
+      {TEN_SLOTS.map((idx) => {
         const fill = Math.max(0, Math.min(1, filledUnits - idx));
         const clipId = `${baseId}-h-${idx}`;
         return (
@@ -209,9 +212,9 @@ export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
                 />
               </clipPath>
             </defs>
-            <path d={heartPath} fill="#E7C3A8" />
+            <path d={HEART_PATH} fill="#E7C3A8" />
             <path
-              d={heartPath}
+              d={HEART_PATH}
               fill="#C85729"
               clipPath={`url(#${clipId})`}
             />
@@ -220,7 +223,7 @@ export const HeartsBar: React.FC<{ percent: number }> = ({ percent }) => {
       })}
     </div>
   );
-};
+});
 
 /**
  * Clean 10-segment tactile bar for Education & Assets cards.
@@ -229,13 +232,13 @@ export const SegmentedMeter: React.FC<{
   percent: number;
   trackColor: string;
   fillColor: string;
-}> = ({ percent, trackColor, fillColor }) => {
+}> = React.memo(({ percent, trackColor, fillColor }) => {
   const clamped = Math.max(0, Math.min(100, percent));
   const units = (clamped / 100) * 10;
 
   return (
     <div className="grid grid-cols-10 gap-1.5 w-full" aria-hidden="true">
-      {Array.from({ length: 10 }).map((_, idx) => {
+      {TEN_SLOTS.map((idx) => {
         const fill = Math.max(0, Math.min(1, units - idx));
         return (
           <div
@@ -255,7 +258,16 @@ export const SegmentedMeter: React.FC<{
       })}
     </div>
   );
-};
+});
+
+function densityAtCurve(t: number, skewed: boolean): number {
+  if (skewed) {
+    const u = Math.max(0.02, t * 3.4);
+    return (1 / (u * 0.65)) * Math.exp(-Math.pow(Math.log(u) + 0.15, 2) / (2 * 0.42));
+  }
+  const z = (t - 0.5) * 6.2;
+  return Math.exp(-0.5 * z * z);
+}
 
 /**
  * Distribution bell/skewed curve SVG for the Details modal.
@@ -267,7 +279,7 @@ export const DistributionCurveSvg: React.FC<{
   fillTint: string;
   youLabel: string;
   medianLabel: string;
-}> = ({
+}> = React.memo(({
   userPercentile,
   skewed = false,
   accentColor,
@@ -282,48 +294,37 @@ export const DistributionCurveSvg: React.FC<{
   const plotW = width - padX * 2;
   const plotH = height - padBottom - 26;
 
-  // Build curve points (t from 0 to 1)
-  const samples = 72;
-  const pts: Array<{ x: number; y: number; t: number }> = [];
-  let maxDensity = 0;
+  const { lineD, areaD, maxDensity } = useMemo(() => {
+    const samples = 72;
+    const pts: Array<{ x: number; y: number }> = [];
+    let maxD = 0;
 
-  const densityAt = (t: number) => {
-    if (skewed) {
-      // Right-skewed log-normal-like visual curve for income
-      const u = Math.max(0.02, t * 3.4);
-      const val = (1 / (u * 0.65)) * Math.exp(-Math.pow(Math.log(u) + 0.15, 2) / (2 * 0.42));
-      return val;
+    for (let i = 0; i <= samples; i++) {
+      const t = i / samples;
+      const d = densityAtCurve(t, skewed);
+      if (d > maxD) maxD = d;
+      pts.push({ x: padX + t * plotW, y: d });
     }
-    // Symmetric normal bell curve
-    const z = (t - 0.5) * 6.2;
-    return Math.exp(-0.5 * z * z);
-  };
 
-  for (let i = 0; i <= samples; i++) {
-    const t = i / samples;
-    const d = densityAt(t);
-    if (d > maxDensity) maxDensity = d;
-    pts.push({ x: padX + t * plotW, y: d, t });
-  }
+    const mapped = pts.map((p) => ({
+      x: p.x,
+      y: height - padBottom - (p.y / (maxD || 1)) * plotH,
+    }));
 
-  const mapped = pts.map((p) => ({
-    x: p.x,
-    y: height - padBottom - (p.y / (maxDensity || 1)) * plotH,
-    t: p.t,
-  }));
+    const line = mapped
+      .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+      .join(' ');
+    const area = `${line} L ${(padX + plotW).toFixed(1)} ${height - padBottom} L ${padX} ${
+      height - padBottom
+    } Z`;
 
-  const lineD = mapped
-    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-    .join(' ');
-  const areaD = `${lineD} L ${(padX + plotW).toFixed(1)} ${height - padBottom} L ${padX} ${
-    height - padBottom
-  } Z`;
+    return { lineD: line, areaD: area, maxDensity: maxD || 1 };
+  }, [skewed, padX, plotW, height, padBottom, plotH]);
 
-  // Map percentile to x position
   const userT = Math.max(0.03, Math.min(0.97, userPercentile / 100));
   const userX = padX + userT * plotW;
   const userY =
-    height - padBottom - (densityAt(userT) / (maxDensity || 1)) * plotH;
+    height - padBottom - (densityAtCurve(userT, skewed) / maxDensity) * plotH;
 
   const medianT = skewed ? 0.36 : 0.5;
   const medianX = padX + medianT * plotW;
@@ -424,4 +425,4 @@ export const DistributionCurveSvg: React.FC<{
       </text>
     </svg>
   );
-};
+});

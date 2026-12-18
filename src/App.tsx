@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { ChevronDown, ExternalLink, Lock } from 'lucide-react';
 import {
   type UserProfile,
@@ -11,8 +20,13 @@ import {
   type DetailModalTopic,
   PerspectiveCards,
 } from './components/PerspectiveCards';
-import { DetailsModal } from './components/DetailsModal';
-import { ShareCardModal } from './components/ShareCardModal';
+
+const DetailsModal = lazy(() =>
+  import('./components/DetailsModal').then((m) => ({ default: m.DetailsModal }))
+);
+const ShareCardModal = lazy(() =>
+  import('./components/ShareCardModal').then((m) => ({ default: m.ShareCardModal }))
+);
 
 const STORAGE_KEY = 'doing_okay_kh_profile_v1';
 
@@ -46,38 +60,47 @@ function loadSavedProfile(): UserProfile {
 export default function App() {
   const [profile, setProfile] = useState<UserProfile>(loadSavedProfile);
   const [detailTopic, setDetailTopic] = useState<DetailModalTopic | null>(null);
+  const [hasOpenedDetails, setHasOpenedDetails] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [hasOpenedShare, setHasOpenedShare] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [presetIndex, setPresetIndex] = useState<number>(-1);
+  const presetIndexRef = useRef<number>(-1);
 
   useEffect(() => {
     document.documentElement.lang = 'km';
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch {
-      // Ignore storage quota issues
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
   }, [profile]);
 
   const stats = useMemo(() => computePerspective(profile), [profile]);
 
-  const handleProfileChange = (next: UserProfile) => {
+  const handleProfileChange = useCallback((next: UserProfile) => {
     setProfile(next);
+    presetIndexRef.current = -1;
     setPresetIndex(-1);
-  };
+  }, []);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     setProfile(DEFAULT_PROFILE);
+    presetIndexRef.current = -1;
     setPresetIndex(-1);
-  };
+  }, []);
 
-  const handleRandomProfile = () => {
+  const handleRandomProfile = useCallback(() => {
     const samples = statsData.sampleProfiles;
-    const nextIndex = (presetIndex + 1) % samples.length;
+    const nextIndex = (presetIndexRef.current + 1) % samples.length;
     const sample = samples[nextIndex];
+    presetIndexRef.current = nextIndex;
     setPresetIndex(nextIndex);
     setProfile({
       area: sample.area as UserProfile['area'],
@@ -94,7 +117,25 @@ export default function App() {
       education: sample.education as UserProfile['education'],
       assets: sample.assets as UserProfile['assets'],
     });
-  };
+  }, []);
+
+  const handleOpenShare = useCallback(() => {
+    setHasOpenedShare(true);
+    setShareOpen(true);
+  }, []);
+
+  const handleCloseShare = useCallback(() => {
+    setShareOpen(false);
+  }, []);
+
+  const handleOpenDetails = useCallback((topic: DetailModalTopic) => {
+    setHasOpenedDetails(true);
+    setDetailTopic(topic);
+  }, []);
+
+  const handleCloseDetails = useCallback(() => {
+    setDetailTopic(null);
+  }, []);
 
   const activePresetLabel =
     presetIndex >= 0 ? statsData.sampleProfiles[presetIndex].labelKm : null;
@@ -116,7 +157,7 @@ export default function App() {
           <div className="flex items-center shrink-0">
             <button
               type="button"
-              onClick={() => setShareOpen(true)}
+              onClick={handleOpenShare}
               className="min-h-[40px] sm:min-h-0 px-3.5 sm:px-4 py-2 rounded-full bg-[#133424] hover:bg-[#1E4733] text-[#D8F871] text-[13px] font-semibold motion-control cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#133424]"
             >
               {t.navShareCta}
@@ -133,7 +174,7 @@ export default function App() {
             onChange={handleProfileChange}
             onReset={handleReset}
             onRandomProfile={handleRandomProfile}
-            onOpenShare={() => setShareOpen(true)}
+            onOpenShare={handleOpenShare}
             activePresetLabel={activePresetLabel}
             t={t}
           />
@@ -141,7 +182,7 @@ export default function App() {
           <PerspectiveCards
             profile={profile}
             stats={stats}
-            onOpenDetails={(topic) => setDetailTopic(topic)}
+            onOpenDetails={handleOpenDetails}
             t={t}
           />
         </div>
@@ -260,21 +301,26 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Interactive Modals */}
-      <DetailsModal
-        topic={detailTopic}
-        onClose={() => setDetailTopic(null)}
-        profile={profile}
-        stats={stats}
-        t={t}
-      />
-
-      <ShareCardModal
-        open={shareOpen}
-        onClose={() => setShareOpen(false)}
-        profile={profile}
-        stats={stats}
-      />
+      {/* Interactive Modals (code-split and mounted lazily on first open) */}
+      <Suspense fallback={null}>
+        {hasOpenedDetails && (
+          <DetailsModal
+            topic={detailTopic}
+            onClose={handleCloseDetails}
+            profile={profile}
+            stats={stats}
+            t={t}
+          />
+        )}
+        {hasOpenedShare && (
+          <ShareCardModal
+            open={shareOpen}
+            onClose={handleCloseShare}
+            profile={profile}
+            stats={stats}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

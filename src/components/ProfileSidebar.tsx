@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Share2,
   Check,
+  Plus,
 } from 'lucide-react';
 import {
   type Area,
@@ -148,7 +149,7 @@ const NumericField: React.FC<NumericFieldProps> = ({
   );
 };
 
-export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
+export const ProfileSidebar: React.FC<ProfileSidebarProps> = React.memo(({
   profile,
   onChange,
   onReset,
@@ -349,32 +350,43 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
               : `≈ ${formatUsd(monthlyUsd)}/${t.monthUnit}`}
           </span>
           <div className="inline-flex items-center gap-2">
-            {(['individual', 'household'] as IncomeScope[]).map((scope) => (
-              <button
-                key={scope}
-                type="button"
-                onClick={() => update('incomeScope', scope)}
-                className={`py-1.5 sm:py-0 px-0.5 -my-1.5 sm:my-0 text-[12px] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
-                  profile.incomeScope === scope
-                    ? 'font-semibold text-[#173324] underline underline-offset-4'
-                    : 'text-[#76766D] hover:text-[#181816]'
-                }`}
-              >
-                {scope === 'individual' ? t.individual : t.household}
-              </button>
-            ))}
+            {(['individual', 'household'] as IncomeScope[]).map((scope) => {
+              const scopeLabel = scope === 'individual' ? t.individual : t.household;
+              return (
+                <button
+                  key={scope}
+                  type="button"
+                  onClick={() => update('incomeScope', scope)}
+                  className={`inline-grid place-items-center py-1.5 sm:py-0 px-0.5 -my-1.5 sm:my-0 text-[12px] cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                    profile.incomeScope === scope
+                      ? 'font-semibold text-[#173324] underline underline-offset-4'
+                      : 'text-[#76766D] hover:text-[#181816]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 invisible font-semibold pointer-events-none select-none"
+                  >
+                    {scopeLabel}
+                  </span>
+                  <span className="col-start-1 row-start-1">{scopeLabel}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Cambodia 1.5M KHR Tax on Salary quiet line */}
-        {profile.incomeScope === 'individual' && monthlyUsd > 0 && (
-          <p
-            key={aboveTaxExempt ? 'tax-above' : 'tax-below'}
-            className="text-[12px] text-[#576B5E] leading-snug animate-text-swap"
-          >
-            {aboveTaxExempt ? t.taxExemptAbove : t.taxExemptBelow}
-          </p>
-        )}
+        {/* Cambodia 1.5M KHR Tax on Salary quiet line — reserves 1-line height to prevent vertical CLS */}
+        <div className="min-h-[18px]">
+          {profile.incomeScope === 'individual' && monthlyUsd > 0 && (
+            <p
+              key={aboveTaxExempt ? 'tax-above' : 'tax-below'}
+              className="text-[12px] text-[#576B5E] leading-snug animate-text-swap"
+            >
+              {aboveTaxExempt ? t.taxExemptAbove : t.taxExemptBelow}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Height (cm) & Weight (kg) */}
@@ -502,7 +514,11 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
                     : 'bg-[#F6F6F2] text-[#4A4A43] border-[#E4E4DC] hover:border-[#C7C7BD]'
                 }`}
               >
-                {active && <Check className="w-3 h-3 shrink-0 animate-check-pop" />}
+                {active ? (
+                  <Check className="w-3 h-3 shrink-0 animate-check-pop" />
+                ) : (
+                  <Plus className="w-3 h-3 shrink-0 opacity-45" />
+                )}
                 <span>{t.assetsOptions[key]}</span>
               </button>
             );
@@ -521,14 +537,20 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           <span className="truncate">{t.tryRandom}</span>
         </button>
 
-        {activePresetLabel && (
-          <p
-            key={activePresetLabel}
-            className="text-center text-[12px] text-[#5E6E58] font-medium animate-text-swap"
-          >
-            {activePresetLabel}
-          </p>
-        )}
+        <div
+          className="motion-accordion -my-1"
+          data-open={Boolean(activePresetLabel)}
+          aria-hidden={!activePresetLabel}
+        >
+          <div className="motion-accordion-inner">
+            <p
+              key={activePresetLabel || 'none'}
+              className="py-1 text-center text-[12px] text-[#5E6E58] font-medium animate-text-swap"
+            >
+              {activePresetLabel || '\u00A0'}
+            </p>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -547,4 +569,4 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
       </div>
     </aside>
   );
-};
+});

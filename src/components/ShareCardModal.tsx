@@ -20,6 +20,38 @@ interface ShareCardModalProps {
 
 type SectionKey = 'income' | 'height' | 'weight' | 'relationships' | 'education';
 
+const CARD_W = 880;
+const CARD_HEADER_H = 82;
+const CARD_FOOTER_H = 74;
+const CARD_GAP = 18;
+const CARD_HEIGHTS: Record<SectionKey, number> = {
+  income: 204,
+  height: 204,
+  weight: 210,
+  relationships: 194,
+  education: 158,
+};
+
+let cachedKhFlag: HTMLImageElement | null = null;
+let cachedKhFlagPromise: Promise<HTMLImageElement | null> | null = null;
+
+function loadKhFlagCached(): Promise<HTMLImageElement | null> {
+  if (cachedKhFlag) return Promise.resolve(cachedKhFlag);
+  if (cachedKhFlagPromise) return cachedKhFlagPromise;
+  cachedKhFlagPromise = new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.referrerPolicy = 'no-referrer';
+    img.onload = () => {
+      cachedKhFlag = img;
+      resolve(img);
+    };
+    img.onerror = () => resolve(null);
+    img.src = getFlagPngUrl('kh', 320);
+  });
+  return cachedKhFlagPromise;
+}
+
 function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -316,33 +348,29 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     });
   };
 
-  // Render crisp Retina 2x PNG preview on canvas
+  const canvasHeight = useMemo(() => {
+    const totalCardsH = activeSections.reduce(
+      (acc, key, idx) => acc + CARD_HEIGHTS[key] + (idx > 0 ? CARD_GAP : 0),
+      0
+    );
+    return CARD_HEADER_H + totalCardsH + CARD_FOOTER_H + 20;
+  }, [activeSections]);
+
+  // Render crisp Retina 3x PNG preview on canvas
   useEffect(() => {
     if (!open) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const W = 880;
+    const W = CARD_W;
     const padX = 36;
-    const headerH = 82;
-    const footerH = 74;
-    const cardGap = 18;
-    const cardHeights: Record<SectionKey, number> = {
-      income: 204,
-      height: 204,
-      weight: 210,
-      relationships: 194,
-      education: 158,
-    };
-
-    const totalCardsH = activeSections.reduce(
-      (acc, key, idx) => acc + cardHeights[key] + (idx > 0 ? cardGap : 0),
-      0
-    );
-    const H = headerH + totalCardsH + footerH + 20;
+    const headerH = CARD_HEADER_H;
+    const cardGap = CARD_GAP;
+    const cardHeights = CARD_HEIGHTS;
+    const H = canvasHeight;
 
     const SCALE = 3;
-    const render = (flagImg?: HTMLImageElement) => {
+    const render = (flagImg?: HTMLImageElement | null) => {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
@@ -705,31 +733,27 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     };
 
     let cancelled = false;
-    const drawAll = () => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.referrerPolicy = 'no-referrer';
-      img.onload = () => {
-        if (!cancelled) render(img);
-      };
-      img.onerror = () => {
-        if (!cancelled) render();
-      };
-      img.src = getFlagPngUrl('kh', 320);
+    const drawWithCachedFlag = () => {
+      if (cancelled) return;
+      render(cachedKhFlag);
+      if (!cachedKhFlag) {
+        loadKhFlagCached().then((img) => {
+          if (!cancelled && img) render(img);
+        });
+      }
     };
 
+    drawWithCachedFlag();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        if (!cancelled) drawAll();
+        if (!cancelled) render(cachedKhFlag);
       });
-    } else {
-      drawAll();
     }
 
     return () => {
       cancelled = true;
     };
-  }, [open, mounted, activeSections, showAnswers, profile, stats]);
+  }, [open, mounted, activeSections, canvasHeight, showAnswers, profile, stats]);
 
   if (!mounted) return null;
 
@@ -901,6 +925,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             <div className="w-full max-w-[340px] md:max-w-none rounded-[16px] sm:rounded-[20px] overflow-hidden border border-[#DFE0D8] bg-[#F6F7F1] shadow-xs">
               <canvas
                 ref={canvasRef}
+                style={{ aspectRatio: `${CARD_W} / ${canvasHeight}` }}
                 className="w-full h-auto block"
               />
             </div>
