@@ -4,8 +4,8 @@
     "currency": {
       "khrPerUsd": 4050,
       "taxExemptKhr": 1500000,
-      "minWageUsd": 210,
-      "minWageWithAllowancesUsd": 224,
+      "minWageUsd": 212,
+      "minWageWithAllowancesUsd": 231.5,
       "avgHouseholdSize": 4.1,
       "updatedAt": "2026-12"
     },
@@ -21,8 +21,8 @@
         "url": "https://dhsprogram.com"
       },
       "income": {
-        "name": "NIS Cambodia Socio-Economic Survey (CSES 2024), MLVT 2026 & World Bank",
-        "year": "2024–2026",
+        "name": "NIS Cambodia Socio-Economic Survey (CSES 2024), MLVT 2027 & World Bank",
+        "year": "2024–2027",
         "url": "https://data.worldbank.org"
       },
       "global": {
@@ -96,7 +96,7 @@
     },
     "global": {
       "pppAdjusted": {
-        "cambodiaPppFactor": 2.65,
+        "cambodiaPppFactor": 2.76,
         "medianUsdPpp": 490,
         "points": [
           [10, 95],
@@ -127,7 +127,7 @@
       {
         "id": "vietnam",
         "code": "vn",
-        "pppMultiplier": 1.05,
+        "pppMultiplier": 1.22,
         "medianUsd": 340,
         "points": [
           [10, 130],
@@ -142,7 +142,7 @@
       {
         "id": "malaysia",
         "code": "my",
-        "pppMultiplier": 0.78,
+        "pppMultiplier": 1.15,
         "medianUsd": 760,
         "points": [
           [10, 340],
@@ -157,7 +157,7 @@
       {
         "id": "japan",
         "code": "jp",
-        "pppMultiplier": 0.54,
+        "pppMultiplier": 0.55,
         "medianUsd": 2250,
         "points": [
           [10, 950],
@@ -172,7 +172,7 @@
       {
         "id": "singapore",
         "code": "sg",
-        "pppMultiplier": 0.42,
+        "pppMultiplier": 0.47,
         "medianUsd": 3650,
         "points": [
           [10, 1450],
@@ -210,7 +210,7 @@
       "cdhsWomenBreakdown": {
         "underweight": 10.8,
         "normal": 61.1,
-        "overweight": 22.6,
+        "overweight": 22.5,
         "obese": 5.6
       }
     }
@@ -219,7 +219,7 @@
     "sourceRef": "demographics",
     "medianFirstMarriageAge": {
       "male": { "national": 24.4, "urban": 26.2, "rural": 23.6 },
-      "female": { "national": 21.5, "urban": 23.4, "rural": 20.6 }
+      "female": { "national": 21.5, "urban": 22.3, "rural": 20.9 }
     },
     "medianFirstBirthAgeFemale": {
       "national": 23.3,

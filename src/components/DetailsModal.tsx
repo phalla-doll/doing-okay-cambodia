@@ -4,6 +4,8 @@ import {
   type AssetKey,
   type ComputedPerspective,
   type UserProfile,
+  KHR_PER_USD,
+  MIN_WAGE_USD,
   formatKhr,
   formatTopPct,
   statsData,
@@ -128,7 +130,7 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
                 <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
                   <span className="text-[#4F4F48]">{t.incomeModal.minWageLabel}</span>
                   <span className="font-semibold text-[#181816] tabular-nums whitespace-nowrap">
-                    $210 · {formatKhr(210 * 4050)}
+                    ${MIN_WAGE_USD} · {formatKhr(MIN_WAGE_USD * KHR_PER_USD)}
                   </span>
                 </div>
                 <div className="py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-0.5">
