@@ -821,7 +821,8 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
         }`
       );
     }
-    const textSummary = summaryLines.join('\n');
+    const siteUrl = 'https://doingokay.manthaexperiment.fyi/';
+    const textSummary = [...summaryLines, siteUrl].join('\n');
 
     // Prefer native Web Share API with PNG file when supported
     if (canvas && navigator.share) {
@@ -837,6 +838,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             await navigator.share({
               title: t.brand,
               text: textSummary,
+              url: siteUrl,
               files: [file],
             });
             setShareFeedback('shared');
@@ -844,7 +846,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
             return;
           }
         }
-        await navigator.share({ title: t.brand, text: textSummary });
+        await navigator.share({ title: t.brand, text: textSummary, url: siteUrl });
         setShareFeedback('shared');
         setTimeout(() => setShareFeedback('idle'), 2200);
         return;
