@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "version": "2026.1",
+    "currency": {
+      "khrPerUsd": 4050,
+      "taxExemptKhr": 1500000,
+      "minWageUsd": 210,
+      "minWageWithAllowancesUsd": 224,
+      "avgHouseholdSize": 4.1,
+      "updatedAt": "2026-12"
+    },
+    "sources": {
+      "demographics": {
+        "name": "NIS General Population Census & MEF Data Portal",
+        "year": "2019 / 2024",
+        "url": "https://nis.gov.kh"
+      },
+      "health": {
+        "name": "Cambodia Demographic & Health Survey (CDHS 2021–22) & WHO STEPS",
+        "year": "2021–2023",
+        "url": "https://dhsprogram.com"
+      },
+      "income": {
+        "name": "NIS Cambodia Socio-Economic Survey (CSES 2024), MLVT 2026 & World Bank",
+        "year": "2024–2026",
+        "url": "https://data.worldbank.org"
+      },
+      "global": {
+        "name": "World Bank ICP PPP, WID.world & NCD-RisC Global Estimates",
+        "year": "2024–2025",
+        "url": "https://wid.world"
+      }
+    }
+  },
+  "income": {
+    "unit": "usd_monthly",
+    "sourceRef": "income",
+    "individual": {
+      "national": {
+        "medianUsd": 225,
+        "meanUsd": 325,
+        "points": [
+          [10, 85],
+          [25, 145],
+          [50, 225],
+          [65, 310],
+          [75, 410],
+          [85, 580],
+          [90, 760],
+          [95, 1150],
+          [99, 2500]
+        ]
+      },
+      "urban": {
+        "medianUsd": 370,
+        "meanUsd": 485,
+        "points": [
+          [10, 160],
+          [25, 240],
+          [50, 370],
+          [65, 500],
+          [75, 650],
+          [85, 920],
+          [90, 1220],
+          [95, 1850],
+          [99, 3900]
+        ]
+      },
+      "rural": {
+        "medianUsd": 175,
+        "meanUsd": 235,
+        "points": [
+          [10, 65],
+          [25, 110],
+          [50, 175],
+          [65, 240],
+          [75, 310],
+          [85, 420],
+          [90, 530],
+          [95, 790],
+          [99, 1550]
+        ]
+      }
+    },
+    "householdMultiplier": {
+      "national": 2.05,
+      "urban": 2.25,
+      "rural": 1.85
+    },
+    "ageMultiplier": {
+      "18-24": 0.78,
+      "25-29": 0.96,
+      "30-34": 1.08,
+      "35-49": 1.14,
+      "50+": 0.94
+    },
+    "global": {
+      "pppAdjusted": {
+        "cambodiaPppFactor": 2.65,
+        "medianUsdPpp": 490,
+        "points": [
+          [10, 95],
+          [25, 200],
+          [50, 490],
+          [75, 1180],
+          [85, 1950],
+          [90, 2750],
+          [95, 4400],
+          [99, 9800]
+        ]
+      },
+      "nominal": {
+        "medianUsd": 260,
+        "points": [
+          [10, 45],
+          [25, 110],
+          [50, 260],
+          [75, 720],
+          [85, 1450],
+          [90, 2350],
+          [95, 4200],
+          [99, 10500]
+        ]
+      }
+    },
+    "regionalPeers": [
+      {
+        "id": "vietnam",
+        "flag": "🇻🇳",
+        "pppMultiplier": 1.05,
+        "medianUsd": 340,
+        "points": [
+          [10, 130],
+          [25, 215],
+          [50, 340],
+          [75, 560],
+          [90, 980],
+          [95, 1480],
+          [99, 3200]
+        ]
+      },
+      {
+        "id": "thailand",
+        "flag": "🇹🇭",
+        "pppMultiplier": 0.88,
+        "medianUsd": 495,
+        "points": [
+          [10, 210],
+          [25, 320],
+          [50, 495],
+          [75, 840],
+          [90, 1480],
+          [95, 2250],
+          [99, 4900]
+        ]
+      },
+      {
+        "id": "malaysia",
+        "flag": "🇲🇾",
+        "pppMultiplier": 0.78,
+        "medianUsd": 760,
+        "points": [
+          [10, 340],
+          [25, 510],
+          [50, 760],
+          [75, 1280],
+          [90, 2200],
+          [95, 3300],
+          [99, 6900]
+        ]
+      },
+      {
+        "id": "singapore",
+        "flag": "🇸🇬",
+        "pppMultiplier": 0.42,
+        "medianUsd": 3650,
+        "points": [
+          [10, 1450],
+          [25, 2350],
+          [50, 3650],
+          [75, 5800],
+          [90, 9100],
+          [95, 12800],
+          [99, 24500]
+        ]
+      }
+    ]
+  },
+  "anthropometrics": {
+    "sourceRef": "health",
+    "heightCm": {
+      "cambodia": {
+        "male": { "mean": 165.4, "sd": 6.1 },
+        "female": { "mean": 154.2, "sd": 5.5 }
+      },
+      "worldwide": {
+        "male": { "mean": 171.2, "sd": 7.2 },
+        "female": { "mean": 159.5, "sd": 6.6 }
+      }
+    },
+    "bmi": {
+      "cambodia": {
+        "male": { "mean": 22.4, "sd": 3.4 },
+        "female": { "mean": 22.9, "sd": 3.9 }
+      },
+      "worldwide": {
+        "male": { "mean": 24.8, "sd": 4.2 },
+        "female": { "mean": 24.6, "sd": 4.7 }
+      },
+      "cdhsWomenBreakdown": {
+        "underweight": 10.8,
+        "normal": 61.1,
+        "overweight": 22.6,
+        "obese": 5.6
+      }
+    }
+  },
+  "demographics": {
+    "sourceRef": "demographics",
+    "medianFirstMarriageAge": {
+      "male": { "national": 24.4, "urban": 26.2, "rural": 23.6 },
+      "female": { "national": 21.5, "urban": 23.4, "rural": 20.6 }
+    },
+    "medianFirstBirthAgeFemale": {
+      "national": 23.3,
+      "urban": 24.1,
+      "rural": 22.7
+    },
+    "maritalStatus": {
+      "male": {
+        "18-24": { "never": 78.4, "now": 20.8, "before": 0.8 },
+        "25-29": { "never": 34.2, "now": 64.1, "before": 1.7 },
+        "30-34": { "never": 12.6, "now": 84.9, "before": 2.5 },
+        "35-49": { "never": 5.1, "now": 90.4, "before": 4.5 },
+        "50+": { "never": 2.4, "now": 89.2, "before": 8.4 }
+      },
+      "female": {
+        "18-24": { "never": 58.1, "now": 40.3, "before": 1.6 },
+        "25-29": { "never": 19.8, "now": 76.9, "before": 3.3 },
+        "30-34": { "never": 9.4, "now": 85.1, "before": 5.5 },
+        "35-49": { "never": 6.8, "now": 81.2, "before": 12.0 },
+        "50+": { "never": 5.2, "now": 64.8, "before": 30.0 }
+      }
+    },
+    "urbanSingleBoost": {
+      "18-24": 8.5,
+      "25-29": 12.0,
+      "30-34": 7.5,
+      "35-49": 3.5,
+      "50+": 1.5
+    },
+    "children": {
+      "18-24": { "none": 71.5, "one_two": 26.8, "three_plus": 1.7 },
+      "25-29": { "none": 32.4, "one_two": 56.2, "three_plus": 11.4 },
+      "30-34": { "none": 14.8, "one_two": 54.6, "three_plus": 30.6 },
+      "35-49": { "none": 7.6, "one_two": 39.2, "three_plus": 53.2 },
+      "50+": { "none": 5.4, "one_two": 28.6, "three_plus": 66.0 }
+    },
+    "education": {
+      "national": {
+        "male": { "primary_or_less": 41.8, "secondary": 43.4, "bachelor_plus": 14.8 },
+        "female": { "primary_or_less": 50.5, "secondary": 37.8, "bachelor_plus": 11.7 }
+      },
+      "urban": {
+        "male": { "primary_or_less": 22.4, "secondary": 46.8, "bachelor_plus": 30.8 },
+        "female": { "primary_or_less": 29.6, "secondary": 44.5, "bachelor_plus": 25.9 }
+      },
+      "rural": {
+        "male": { "primary_or_less": 54.2, "secondary": 39.6, "bachelor_plus": 6.2 },
+        "female": { "primary_or_less": 63.8, "secondary": 31.8, "bachelor_plus": 4.4 }
+      }
+    },
+    "householdAssets": {
+      "national": {
+        "smartphone": 86.2,
+        "motorbike": 83.4,
+        "laptop": 10.6,
+        "car": 11.8,
+        "land": 68.5
+      },
+      "urban": {
+        "smartphone": 94.1,
+        "motorbike": 89.2,
+        "laptop": 22.4,
+        "car": 21.5,
+        "land": 46.2
+      },
+      "rural": {
+        "smartphone": 80.5,
+        "motorbike": 79.1,
+        "laptop": 3.1,
+        "car": 5.4,
+        "land": 83.4
+      }
+    }
+  },
+  "sampleProfiles": [
+    {
+      "id": "pp-dev",
+      "labelEn": "Phnom Penh Tech Worker",
+      "labelKm": "បុគ្គលិកបច្ចេកវិទ្យានៅភ្នំពេញ",
+      "area": "urban",
+      "age": 27,
+      "sex": "male",
+      "incomeAmount": 950,
+      "currency": "USD",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 172,
+      "weightKg": 68,
+      "marriage": "never",
+      "children": "none",
+      "education": "bachelor_plus",
+      "assets": ["smartphone", "motorbike", "laptop"]
+    },
+    {
+      "id": "sr-hospitality",
+      "labelEn": "Siem Reap Hotel Supervisor",
+      "labelKm": "អ្នកគ្រប់គ្រងសណ្ឋាគារនៅសៀមរាប",
+      "area": "national",
+      "age": 29,
+      "sex": "female",
+      "incomeAmount": 420,
+      "currency": "USD",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 159,
+      "weightKg": 54,
+      "marriage": "now",
+      "children": "one_two",
+      "education": "bachelor_plus",
+      "assets": ["smartphone", "motorbike"]
+    },
+    {
+      "id": "pp-garment",
+      "labelEn": "Garment Worker (Kandal)",
+      "labelKm": "កម្មកររោងចក្រកាត់ដេរនៅកណ្តាល",
+      "area": "rural",
+      "age": 24,
+      "sex": "female",
+      "incomeAmount": 1050000,
+      "currency": "KHR",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 155,
+      "weightKg": 50,
+      "marriage": "never",
+      "children": "none",
+      "education": "secondary",
+      "assets": ["smartphone", "motorbike"]
+    },
+    {
+      "id": "btb-teacher",
+      "labelEn": "Battambang Public Teacher",
+      "labelKm": "គ្រូបង្រៀននៅបាត់ដំបង",
+      "area": "rural",
+      "age": 33,
+      "sex": "male",
+      "incomeAmount": 1650000,
+      "currency": "KHR",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 168,
+      "weightKg": 66,
+      "marriage": "now",
+      "children": "one_two",
+      "education": "bachelor_plus",
+      "assets": ["smartphone", "motorbike", "land"]
+    },
+    {
+      "id": "pp-finance",
+      "labelEn": "Phnom Penh Banking Manager",
+      "labelKm": "ប្រធានផ្នែកធនាគារនៅភ្នំពេញ",
+      "area": "urban",
+      "age": 36,
+      "sex": "female",
+      "incomeAmount": 1800,
+      "currency": "USD",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 162,
+      "weightKg": 58,
+      "marriage": "now",
+      "children": "one_two",
+      "education": "bachelor_plus",
+      "assets": ["smartphone", "motorbike", "laptop", "car", "land"]
+    },
+    {
+      "id": "kp-grad",
+      "labelEn": "Fresh Graduate in Kampot",
+      "labelKm": "និស្សិតទើបបញ្ចប់ការសិក្សានៅកំពត",
+      "area": "national",
+      "age": 23,
+      "sex": "male",
+      "incomeAmount": 300,
+      "currency": "USD",
+      "period": "monthly",
+      "incomeScope": "individual",
+      "heightCm": 170,
+      "weightKg": 62,
+      "marriage": "never",
+      "children": "none",
+      "education": "bachelor_plus",
+      "assets": ["smartphone", "motorbike", "laptop"]
+    }
+  ]
+}

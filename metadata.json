@@ -1,0 +1,6 @@
+{
+  "name": "Doing Okay Cambodia",
+  "description": "Compare your income, height, BMI, marriage timeline, education, and everyday assets against Cambodian and regional population data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
