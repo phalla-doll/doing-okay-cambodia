@@ -27,6 +27,7 @@ import {
   RulerBar,
   SegmentedMeter,
 } from './VisualBars';
+import { CountryFlag } from './CountryFlag';
 
 export type DetailModalTopic =
   | 'income'
@@ -120,7 +121,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               {t.topPrefix} {formatTopPct(stats.income.areaTopPct)}
             </div>
             <div className="flex items-center gap-2 text-[14px] text-white/90">
-              <span aria-hidden="true">🇰🇭</span>
+              <CountryFlag code="kh" className="ring-white/25" />
               <span>{areaTargetLabel}</span>
             </div>
             <div className="pt-1">
@@ -208,8 +209,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               <div className="text-[42px] sm:text-[46px] font-bold leading-[1.04] tracking-[-0.03em] text-[#221A4E] tabular-nums">
                 {t.topPrefix} {formatTopPct(stats.height.localTopPct)}
               </div>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[14px] text-[#352C68]">
-                <span aria-hidden="true">🇰🇭</span>
+              <p className="mt-1.5 flex items-center gap-2 text-[14px] text-[#352C68]">
+                <CountryFlag code="kh" />
                 <span>{t.ofSexInCambodia(profile.sex)}</span>
               </p>
             </div>
@@ -264,8 +265,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               <div className="text-[42px] sm:text-[46px] font-bold leading-[1.04] tracking-[-0.03em] text-[#173549] tabular-nums">
                 {t.topPrefix} {formatTopPct(stats.bmi.localTopPct)}
               </div>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[14px] text-[#284E67]">
-                <span aria-hidden="true">🇰🇭</span>
+              <p className="mt-1.5 flex items-center gap-2 text-[14px] text-[#284E67]">
+                <CountryFlag code="kh" />
                 <span>{t.ofSexByBmi(profile.sex)}</span>
               </p>
             </div>
@@ -523,8 +524,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = ({
               className="rounded-[16px] bg-[#F7F7F4] border border-[#EAEAE3] p-4 flex flex-col gap-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#181816]">
-                  <span aria-hidden="true">{peer.flag}</span>
+                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#181816]">
+                  <CountryFlag code={peer.code} size="md" />
                   <span>{t.regionalCountryNames[peer.id] || peer.id}</span>
                 </span>
               </div>

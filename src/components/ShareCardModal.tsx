@@ -8,6 +8,7 @@ import {
   formatUsd,
 } from '../lib/stats';
 import { km as t } from '../lib/i18n';
+import { getFlagPngUrl } from './CountryFlag';
 
 interface ShareCardModalProps {
   open: boolean;
@@ -111,7 +112,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const render = () => {
+    const render = (flagImg?: HTMLImageElement) => {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
       const W = 1080;
@@ -129,9 +130,28 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       ctx.strokeStyle = '#E6E6DF';
       ctx.stroke();
 
+      // Draw crisp Cambodia flag from FlagCDN API next to tagline
+      let textStartX = 104;
+      if (flagImg && flagImg.complete && flagImg.naturalWidth > 0) {
+        const fw = 38;
+        const fh = 26;
+        const fx = 104;
+        const fy = 112;
+        ctx.save();
+        drawRoundedRect(ctx, fx, fy, fw, fh, 5);
+        ctx.clip();
+        ctx.drawImage(flagImg, fx, fy, fw, fh);
+        ctx.restore();
+        drawRoundedRect(ctx, fx, fy, fw, fh, 5);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+        ctx.stroke();
+        textStartX = 156;
+      }
+
       ctx.fillStyle = '#5F6D63';
       ctx.font = '600 24px "Google Sans", sans-serif';
-      ctx.fillText(`🇰🇭  ${t.shareModal.cardTagline}`, 104, 134);
+      ctx.fillText(t.shareModal.cardTagline, textStartX, 134);
 
       ctx.fillStyle = '#173324';
       ctx.font = '700 54px "Google Sans", sans-serif';
@@ -165,11 +185,31 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
       ctx.fillText(t.shareModal.cardFooter, 104, 1004);
     };
 
+    let cancelled = false;
+    const drawAll = () => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => {
+        if (!cancelled) render(img);
+      };
+      img.onerror = () => {
+        if (!cancelled) render();
+      };
+      img.src = getFlagPngUrl('kh', 80);
+    };
+
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(render);
+      document.fonts.ready.then(() => {
+        if (!cancelled) drawAll();
+      });
     } else {
-      render();
+      drawAll();
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [open, hideSalary, profile, stats]);
 
   if (!open) return null;
@@ -186,7 +226,7 @@ export const ShareCardModal: React.FC<ShareCardModalProps> = ({
 
   const handleCopyText = async () => {
     const summary = [
-      `🇰🇭 ${t.shareModal.cardHeader}`,
+      t.shareModal.cardHeader,
       ...lines.map((l) => `• ${l.label}`),
       '',
       t.shareModal.cardClosing,

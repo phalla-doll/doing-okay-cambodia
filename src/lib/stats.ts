@@ -52,7 +52,7 @@ export interface ComputedPerspective {
     worldNominalTopPct: number;
     regionalPeers: Array<{
       id: string;
-      flag: string;
+      code: string;
       equivalentLocalUsd: number;
       percentile: number;
       topPct: number;
@@ -282,7 +282,7 @@ export function computePerspective(profile: UserProfile): ComputedPerspective {
     );
     return {
       id: peer.id,
-      flag: peer.flag,
+      code: peer.code,
       equivalentLocalUsd,
       percentile,
       topPct: percentileToTop(percentile),

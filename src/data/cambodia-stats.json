@@ -126,7 +126,7 @@
     "regionalPeers": [
       {
         "id": "vietnam",
-        "flag": "🇻🇳",
+        "code": "vn",
         "pppMultiplier": 1.05,
         "medianUsd": 340,
         "points": [
@@ -141,7 +141,7 @@
       },
       {
         "id": "thailand",
-        "flag": "🇹🇭",
+        "code": "th",
         "pppMultiplier": 0.88,
         "medianUsd": 495,
         "points": [
@@ -156,7 +156,7 @@
       },
       {
         "id": "malaysia",
-        "flag": "🇲🇾",
+        "code": "my",
         "pppMultiplier": 0.78,
         "medianUsd": 760,
         "points": [
@@ -171,7 +171,7 @@
       },
       {
         "id": "singapore",
-        "flag": "🇸🇬",
+        "code": "sg",
         "pppMultiplier": 0.42,
         "medianUsd": 3650,
         "points": [

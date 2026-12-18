@@ -29,6 +29,7 @@ import {
   toMonthlyUsd,
 } from '../lib/stats';
 import type { Translations } from '../lib/i18n';
+import { CountryFlag } from './CountryFlag';
 
 interface ProfileSidebarProps {
   profile: UserProfile;
@@ -135,17 +136,14 @@ export const ProfileSidebar: React.FC<ProfileSidebarProps> = ({
           {t.locationLabel}
         </label>
         <div className="relative">
-          <span
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base"
-            aria-hidden="true"
-          >
-            🇰🇭
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center">
+            <CountryFlag code="kh" size="md" />
           </span>
           <select
             id="area-select"
             value={profile.area}
             onChange={(e) => update('area', e.target.value as Area)}
-            className="w-full appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#173324] rounded-[12px] pl-10 pr-9 py-2.5 text-[14px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
+            className="w-full appearance-none bg-white border border-[#DCDCD5] hover:border-[#BEBEB4] focus:border-[#173324] rounded-[12px] pl-11 pr-9 py-2.5 text-[14px] font-medium text-[#181816] outline-none transition-colors cursor-pointer"
           >
             <option value="national">{t.areaLong.national}</option>
             <option value="urban">{t.areaLong.urban}</option>
