@@ -107,23 +107,9 @@ export default function App() {
           {/* Zone 1: Single-line brand lockup */}
           <a
             href="#overview"
-            className="inline-flex items-center gap-2.5 text-[16px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
+            className="text-[16px] sm:text-[17px] font-bold text-[#133424] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#133424] rounded-md"
           >
-            <svg
-              viewBox="0 0 28 28"
-              className="w-7 h-7 shrink-0"
-              aria-hidden="true"
-            >
-              <circle cx="14" cy="14" r="14" fill="#133424" />
-              <path
-                d="M6.5 18.2C10.2 18.2 11.4 9.5 14 9.5C16.6 9.5 17.8 18.2 21.5 18.2"
-                fill="none"
-                stroke="#D8F871"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span>{t.brand}</span>
+            {t.brand}
           </a>
 
           {/* Zone 2: Clean single-line Khmer nav links */}
