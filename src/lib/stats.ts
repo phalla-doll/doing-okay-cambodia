@@ -1,4 +1,5 @@
 import statsData from '../data/cambodia-stats.json';
+import type { Format } from '@number-flow/react';
 
 export type Area = 'national' | 'urban' | 'rural';
 export type Sex = 'male' | 'female';
@@ -176,6 +177,44 @@ export function percentileToTop(percentile: number): number {
 export function formatTopPct(topPct: number): string {
   if (topPct < 10) return `${topPct.toFixed(1)}%`;
   return `${Math.round(topPct)}%`;
+}
+
+/*
+ * Animated headline numbers (NumberFlow) format through Intl.NumberFormat, which
+ * can round differently from toFixed()/Math.round(). These return the value
+ * pre-rounded with the same calls as the format helpers above, the matching Intl
+ * options, and the exact static text, so the animated digits always match it.
+ */
+const WHOLE_NUMBER_FORMAT: Format = { maximumFractionDigits: 0 };
+const ONE_DECIMAL_FORMAT: Format = {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+};
+
+export interface AnimatedNumberValue {
+  value: number;
+  format: Format;
+  /** The static text the number must read as, e.g. "8.3%". */
+  text: string;
+}
+
+/** Animated counterpart of `formatTopPct()`. */
+export function topPctNumberFormat(topPct: number): AnimatedNumberValue {
+  const whole = topPct >= 10;
+  return {
+    value: whole ? Math.round(topPct) : Number(topPct.toFixed(1)),
+    format: whole ? WHOLE_NUMBER_FORMAT : ONE_DECIMAL_FORMAT,
+    text: formatTopPct(topPct),
+  };
+}
+
+/** Animated counterpart of a `value.toFixed(1)` percentage. */
+export function percentNumberFormat(value: number): AnimatedNumberValue {
+  return {
+    value: Number(value.toFixed(1)),
+    format: ONE_DECIMAL_FORMAT,
+    text: `${value.toFixed(1)}%`,
+  };
 }
 
 export function getAgeBucket(age: number): AgeBucket {

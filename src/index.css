@@ -71,6 +71,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * Animated headline numbers (NumberFlow) — its rolling-digit mask pads the
+ * number by --number-flow-mask-height above and below, so pull the margins back
+ * in to keep the parent's line box (and the card heights) exactly as before.
+ */
+.animated-number {
+  margin-block: calc(
+    -2 * round(nearest, calc(var(--number-flow-mask-height, 0.25em) / 2), 1px)
+  );
+}
+
 /* Modal backdrop & surface — asymmetric open (250ms) vs close (150ms) */
 .motion-backdrop {
   opacity: 0;

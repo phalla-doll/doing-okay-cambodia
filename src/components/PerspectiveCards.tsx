@@ -19,6 +19,7 @@ import {
   formatTopPct,
   formatUsd,
 } from '../lib/stats';
+import { AnimatedPercent, AnimatedTopPct } from './AnimatedNumber';
 import type { Translations } from '../lib/i18n';
 import {
   BarbellBar,
@@ -109,7 +110,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
           {/* Left: Cambodia / Selected Area */}
           <div className="flex flex-col gap-2.5 sm:gap-3 pb-5 border-b border-white/12 md:pb-0 md:border-b-0 md:pr-8 md:border-r">
             <div className="text-[32px] sm:text-[42px] lg:text-[44px] font-bold leading-[1.15] text-[#D8F871] tabular-nums">
-              {t.topPrefix} {formatTopPct(stats.income.areaTopPct)}
+              {t.topPrefix}{' '}
+              <AnimatedTopPct topPct={stats.income.areaTopPct} />
             </div>
             <div className="min-h-[28px] flex items-center gap-2 text-[14px] text-white/90">
               <CountryFlag code="kh" className="ring-white/25" />
@@ -126,7 +128,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
           {/* Right: Worldwide */}
           <div className="flex flex-col gap-2.5 sm:gap-3 md:pl-8">
             <div className="text-[32px] sm:text-[42px] lg:text-[44px] font-bold leading-[1.15] text-[#D8F871] tabular-nums">
-              {t.topPrefix} {formatTopPct(worldIncomeTopPct)}
+              {t.topPrefix} <AnimatedTopPct topPct={worldIncomeTopPct} />
             </div>
             <div className="min-h-[28px] flex items-center flex-wrap gap-2 text-[14px] text-white/90">
               <span className="inline-flex items-center gap-1.5">
@@ -198,7 +200,8 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
 
             <div className="flex flex-col gap-1">
               <div className="text-[30px] sm:text-[38px] font-bold leading-[1.15] text-[#221A4E] tabular-nums">
-                {t.topPrefix} {formatTopPct(stats.height.localTopPct)}
+                {t.topPrefix}{' '}
+                <AnimatedTopPct topPct={stats.height.localTopPct} />
               </div>
               <p className="flex items-center gap-2 text-[14px] text-[#352C68]">
                 <CountryFlag code="kh" />
@@ -254,7 +257,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
 
             <div className="flex flex-col gap-1">
               <div className="text-[30px] sm:text-[38px] font-bold leading-[1.15] text-[#173549] tabular-nums">
-                {t.topPrefix} {formatTopPct(stats.bmi.localTopPct)}
+                {t.topPrefix} <AnimatedTopPct topPct={stats.bmi.localTopPct} />
               </div>
               <p className="flex items-center gap-2 text-[14px] text-[#284E67]">
                 <CountryFlag code="kh" />
@@ -321,7 +324,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
           <div className="flex flex-col gap-3 pb-5 border-b border-[#431F0D]/12 md:pb-0 md:border-b-0 md:pr-6 md:border-r">
             <div className="flex flex-col gap-1">
               <div className="text-[32px] sm:text-[42px] lg:text-[44px] font-bold leading-[1.15] text-[#431F0D] tabular-nums">
-                {stats.relationships.selectedPct.toFixed(1)}%
+                <AnimatedPercent value={stats.relationships.selectedPct} />
               </div>
               <p className="text-[14px] text-[#6A3920]">
                 {marriageHeadlineSub}
@@ -409,9 +412,14 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
 
             <div className="flex flex-col gap-1">
               <div className="text-[30px] sm:text-[38px] font-bold leading-[1.15] text-[#173B23] tabular-nums">
-                {profile.education === 'primary_or_less'
-                  ? `${stats.education.selectedPct.toFixed(1)}%`
-                  : `${t.topPrefix} ${formatTopPct(stats.education.atOrAbovePct)}`}
+                {profile.education === 'primary_or_less' ? (
+                  <AnimatedPercent value={stats.education.selectedPct} />
+                ) : (
+                  <>
+                    {t.topPrefix}{' '}
+                    <AnimatedTopPct topPct={stats.education.atOrAbovePct} />
+                  </>
+                )}
               </div>
               <p className="text-[14px] text-[#2A583A]">
                 {t.educationRankSub(profile.education, profile.area)}
@@ -458,7 +466,11 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
 
             <div className="flex flex-col gap-1">
               <div className="text-[30px] sm:text-[38px] font-bold leading-[1.15] text-[#3B2D14] tabular-nums">
-                {rarestAsset ? `${rarestAsset.pct.toFixed(1)}%` : '—'}
+                {rarestAsset ? (
+                  <AnimatedPercent value={rarestAsset.pct} />
+                ) : (
+                  '—'
+                )}
               </div>
               <p className="text-[14px] text-[#5E4A25]">
                 {rarestAsset
@@ -538,7 +550,7 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
               </span>
 
               <div className="relative z-10 text-[19px] sm:text-[24px] font-bold text-[#133424] leading-[1.2] tabular-nums">
-                {t.topPrefix} {formatTopPct(peer.topPct)}
+                {t.topPrefix} <AnimatedTopPct topPct={peer.topPct} />
               </div>
 
               <div className="relative z-10 h-1.5 w-full rounded-full bg-[#E3E4DC]/90 overflow-hidden">
