@@ -80,14 +80,6 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
         ? t.aboveAvg
         : t.belowAvg;
 
-  const bmiDiff = stats.bmi.value - stats.bmi.localMean;
-  const bmiRelation =
-    Math.abs(bmiDiff) < 0.5
-      ? t.isNear
-      : bmiDiff > 0
-        ? t.isAbove
-        : t.isBelow;
-
   const marriageHeadlineSub =
     profile.marriage === 'never'
       ? t.haveNeverMarried
@@ -285,14 +277,15 @@ export const PerspectiveCards: React.FC<PerspectiveCardsProps> = React.memo(({
             </div>
           </div>
 
-          <div className="pt-3.5 sm:pt-4 border-t border-[#173549]/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5 text-[13px]">
-            <p className="text-[#274B63] leading-relaxed">
+          <div className="pt-3.5 sm:pt-4 border-t border-[#173549]/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[13px]">
+            {/* One line by design: when the sentence and the button don't fit
+                side by side, the button wraps below instead of the text. */}
+            <p className="truncate text-[#274B63] leading-relaxed">
               {t.bmiLabel}{' '}
               <span className="font-bold text-[#1C5577] tabular-nums">
                 {stats.bmi.value}
               </span>{' '}
-              ({t.bmiCategories[stats.bmi.category]}) · {bmiRelation}{' '}
-              {t.estimatedMedianOf}{' '}
+              ({t.bmiCategories[stats.bmi.category]}) · {t.estimatedMedianOf}{' '}
               <span className="font-semibold text-[#173549] tabular-nums">
                 {stats.bmi.localMean}
               </span>

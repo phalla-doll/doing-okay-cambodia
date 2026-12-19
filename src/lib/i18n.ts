@@ -77,9 +77,6 @@ export interface Translations {
   weightTitle: string;
   ofSexByBmi: (sex: Sex) => string;
   bmiLabel: string;
-  isAbove: string;
-  isBelow: string;
-  isNear: string;
   estimatedMedianOf: string;
   bmiCategories: {
     underweight: string;
@@ -323,9 +320,6 @@ export const km: Translations = {
   ofSexByBmi: (sex) =>
     `នៃ${sex === 'male' ? 'បុរស' : 'ស្ត្រី'}កម្ពុជា (ធៀបនឹងកម្ពស់)`,
   bmiLabel: 'កម្រិតទម្ងន់',
-  isAbove: 'ខ្ពស់ជាង',
-  isBelow: 'ទាបជាង',
-  isNear: 'ជិតស្មើ',
   estimatedMedianOf: 'កម្រិតកណ្តាល',
   bmiCategories: {
     underweight: 'ស្គម',
