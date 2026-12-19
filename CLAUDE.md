@@ -30,6 +30,7 @@ Consequences for changes:
 - A new profile field needs changes in `UserProfile`, `DEFAULT_PROFILE`, the sample-profile mapping in `App.tsx` (`handleRandomProfile`), the `sampleProfiles` entries in the JSON, and `ProfileSidebar`.
 - If you rename or remove a profile field, change the storage key. Old saved profiles are spread over the defaults and can carry stale keys.
 - `ShareCardModal` draws the PNG share card by hand on an HTML5 canvas at 3× scale. It does not render React components, so a UI change on the cards does not change the share card.
+- The headline percentages on the cards render through `AnimatedNumber` (NumberFlow, a custom element). Only the digits animate, so keep Khmer text outside it. It needs ASCII digits, so its locale is pinned to `en-US`, and `.animated-number` in `src/index.css` cancels the component's mask padding to keep card heights unchanged. Feed it values from `topPctNumberFormat`/`percentNumberFormat` in `stats.ts`, which pre-round exactly like the static text helpers. Its shadow DOM is skipped by text selection and copy, so the component also renders a visually hidden twin of the number.
 - `ProfileSidebar` normalizes Khmer numerals (`០–៩`) in numeric input to ASCII digits.
 - Styling uses Tailwind utility classes with literal hex colors. Motion tokens, animations and flag masks are in `src/index.css`.
 

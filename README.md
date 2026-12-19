@@ -77,6 +77,7 @@ All reference benchmarks are bundled statically in [`src/data/cambodia-stats.jso
 - **Build Tool:** [Vite](https://vite.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`) with custom CSS motion tokens
 - **Icons:** [Lucide React](https://lucide.dev/)
+- **Animated numbers:** [NumberFlow](https://number-flow.barvian.me/) on the headline card statistics
 - **Typography:** Google Sans (with full Khmer script support)
 - **Hosting & Analytics:** [Cloudflare Workers](https://workers.cloudflare.com/) static assets + cookie-free [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)
 
@@ -109,6 +110,7 @@ All reference benchmarks are bundled statically in [`src/data/cambodia-stats.jso
     └── components/
         ├── ProfileSidebar.tsx           # Left input panel, numeric normalization & sample presets
         ├── PerspectiveCards.tsx         # Main comparison cards & regional Asia grid
+        ├── AnimatedNumber.tsx           # NumberFlow wrapper: animated digits for the headline percentages
         ├── VisualBars.tsx               # Custom SVG visualizations (bills, ruler, barbell, hearts, meters)
         ├── DetailsModal.tsx             # Topic deep-dive modal with distribution breakdowns
         ├── ShareCardModal.tsx           # 3× Retina HTML5 Canvas PNG card generator & share UI
